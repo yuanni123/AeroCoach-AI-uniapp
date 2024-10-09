@@ -1,8 +1,11 @@
 /* eslint-disable no-param-reassign */
 import qs from 'qs'
-import { useUserStore } from '@/store'
 import { platform } from '@/utils/platform'
 import { getEvnBaseUrl } from '@/utils'
+import { getAccessToken, getTenantId } from '@/utils/auth'
+const tenantEnable = import.meta.env.VITE_APP_TENANT_ENABLE
+
+const whiteList: string[] = ['/login', '/refresh-token', '/system/tenant/get-id-by-name']
 
 export type CustomRequestOptions = UniApp.RequestOptions & {
   query?: Record<string, any>
@@ -50,10 +53,24 @@ const httpInterceptor = {
       ...options.header,
     }
     // 3. 添加 token 请求头标识
-    const userStore = useUserStore()
-    const { token } = userStore.userInfo as unknown as IUserInfo
-    if (token) {
-      options.header.Authorization = `Bearer ${token}`
+    // const userStore = useUserStore()
+    // const { token } = userStore.userInfo as unknown as IUserInfo
+    // if (token) {
+    //   options.header.Authorization = `Bearer ${token}`
+    // }
+
+    let isToken = (options!.header || {}).isToken === false
+    isToken = whiteList.some((allowUrl) => options!.url.indexOf(allowUrl) !== -1)
+
+    if (!isToken && getAccessToken()) {
+      // 能够获取的到accessToken并且不是白名单
+      options.header.Authorization = `Bearer ${getAccessToken()}`
+    }
+
+    // 4. 添加租户标识
+    if (tenantEnable && tenantEnable === 'true') {
+      const tenantId = getTenantId()
+      if (tenantId) options.header['tenant-id'] = tenantId
     }
   },
 }

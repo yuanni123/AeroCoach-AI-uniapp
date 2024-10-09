@@ -13,6 +13,10 @@ onHide(() => {
 </script>
 
 <style lang="scss">
+page {
+  // 默认背景颜色
+  background: #f2f3f7;
+}
 /* stylelint-disable selector-type-no-unknown */
 button::after {
   border: none;

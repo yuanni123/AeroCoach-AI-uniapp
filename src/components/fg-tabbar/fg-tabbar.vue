@@ -36,7 +36,7 @@
 
 <script setup lang="ts">
 // unocss icon 默认不生效，需要在这里写一遍才能生效！注释掉也是生效的，但是必须要有！
-// i-carbon-code
+// i-ic-outline-message i-ic-outline-handshake i-ic-baseline-apps i-ic-baseline-contact-page i-ic-baseline-person
 import { tabBar } from '@/pages.json'
 import { tabbarStore } from './tabbar'
 

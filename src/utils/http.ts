@@ -1,8 +1,28 @@
 import { CustomRequestOptions } from '@/interceptors/request'
+import { useUserStore } from '@/store'
+import { getAccessToken, getRefreshToken, setToken } from '@/utils/auth'
+import { showConfirm, toast } from '@/utils/common'
+import { getEvnBaseUrl } from '@/utils'
+import errorCode from './errorCode'
+
+/*
+  双token刷新说明
+  1. token和tenantId都是在拦截器中赋值
+  2. 后端并不直接更改http statusCode，而是返回一个重新包装后的对象，
+  所以不能使用失败回调函数就行判断token是否过期需要重新获取
+  3. 应该在success中，解析res，如果code是401，则说明token过期，需要重新获取
+*/
+
+// 是否正在刷新中
+let isRefreshToken = false
+// 请求的方法栈
+let requestList = []
+// 请求基准地址
+const baseUrl = getEvnBaseUrl()
 
 export const http = <T>(options: CustomRequestOptions) => {
   // 1. 返回 Promise 对象
-  return new Promise<IResData<T>>((resolve, reject) => {
+  return new Promise<T>((resolve, reject) => {
     uni.request({
       ...options,
       dataType: 'json',
@@ -10,25 +30,97 @@ export const http = <T>(options: CustomRequestOptions) => {
       responseType: 'json',
       // #endif
       // 响应成功
-      success(res) {
-        // 状态码 2xx，参考 axios 的设计
-        if (res.statusCode >= 200 && res.statusCode < 300) {
-          // 2.1 提取核心数据 res.data
-          resolve(res.data as IResData<T>)
-        } else if (res.statusCode === 401) {
-          // 401错误  -> 清理用户信息，跳转到登录页
-          // userStore.clearUserInfo()
-          // uni.navigateTo({ url: '/pages/login/login' })
-          reject(res)
-        } else {
-          // 其他错误 -> 根据后端错误信息轻提示
-          !options.hideErrorToast &&
-            uni.showToast({
-              icon: 'none',
-              title: (res.data as IResData<T>).msg || '请求错误',
+      async success(res) {
+        const resp = res.data as IResData<T>
+        const { data, code, msg } = resp
+
+        if (code === 401) {
+          // 未授权
+          const userStore = useUserStore()
+
+          if (!isRefreshToken) {
+            // 设置为正在刷新
+            isRefreshToken = true
+
+            // 1. 如果获取不到刷新令牌，则只能执行登出操作
+            if (!getRefreshToken()) {
+              showConfirm('登录状态已过期，您可以继续留在该页面，或者重新登录?').then(
+                (res: any) => {
+                  if (res.confirm) {
+                    // 清除缓存起来的用户信息
+                    userStore.LogOut().then((res) => {
+                      uni.reLaunch({ url: '/pages/login/index' })
+                    })
+                  }
+                },
+              )
+            }
+
+            // 2. 刷新accesstoken
+            try {
+              const refreshTokenRes: any = await refreshToken()
+              if (refreshTokenRes.data.code !== 0) {
+                // 如果获取不到refresh token，就直接跳转到登录页面
+                showConfirm('登录状态已过期，您可以继续留在该页面，或者重新登录?').then(
+                  (res: any) => {
+                    if (res.confirm) {
+                      // 清除缓存起来的用户信息
+                      userStore.LogOut().then((res) => {
+                        uni.reLaunch({ url: '/pages/login/index' })
+                      })
+                    }
+                  },
+                )
+                const rejMsg = '无效的会话，或者会话已过期，请重新登录。'
+                reject(rejMsg)
+              }
+
+              // 2.1 刷新成功，则回放队列的请求 + 当前请求
+              setToken(refreshTokenRes.data.data)
+              options.header.Authorization = 'Bearer ' + getAccessToken()
+              // 将所有的请求方法都进行调用
+              requestList.forEach((cb) => {
+                cb()
+              })
+              // 调用之后就清空
+              requestList = []
+
+              // 到达这里，属于是请求已经失败了，需要重新请求的
+              // 所以这里是一个递归调用
+              resolve(http(options))
+            } catch (e) {
+              // 为什么需要 catch 异常呢？刷新失败时，请求因为 Promise.reject 触发异常。
+              // 2.2 刷新失败，只回放队列的请求
+              requestList.forEach((cb) => {
+                cb()
+              })
+              const rejMsg = '无效的会话，或者会话已过期，请重新登录。'
+              reject(rejMsg)
+            } finally {
+              requestList = []
+              isRefreshToken = false
+            }
+          } else {
+            // 添加到队列，等待刷新获取到新的令牌
+            return new Promise((resolve) => {
+              requestList.push(() => {
+                options.header.Authorization = 'Bearer ' + getAccessToken()
+                resolve(http(options))
+              })
             })
-          reject(res)
+          }
+        } else if (code === 500) {
+          // 服务器错误
+          toast(msg)
+          reject(errorCode['500'])
+        } else if (code !== 0) {
+          // 其他的错误
+          // ps：ruoyi-vue-pro 的success 的code，默认是0而不是200
+          toast(msg)
+          reject(code)
         }
+
+        resolve(data)
       },
       // 响应失败
       fail(err) {
@@ -78,3 +170,13 @@ export const httpPost = <T>(
 
 http.get = httpGet
 http.post = httpPost
+
+const refreshToken = async () => {
+  return await uni.request({
+    method: 'POST',
+    url: baseUrl + '/system/auth/refresh-token?refreshToken=' + getRefreshToken(),
+    header: {
+      'tenant-id': 1,
+    },
+  })
+}
