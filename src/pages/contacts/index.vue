@@ -1,3 +1,4 @@
+<!-- 通讯录界面：用于 im 聊天 -->
 <route lang="json5" type="page">
 {
   layout: 'tabbar',

@@ -1,3 +1,4 @@
+<!-- 工作台界面：用于各种 crud 管理操作 -->
 <route lang="json5" type="home">
 {
   layout: 'tabbar',

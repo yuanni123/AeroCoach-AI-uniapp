@@ -1,5 +1,4 @@
 <!-- 消息列表组件 -->
-
 <template>
   <view class="w-full flex justify-between">
     <view class="w-100rpx h-100rpx flex items-center justify-center">

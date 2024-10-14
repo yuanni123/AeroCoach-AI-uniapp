@@ -1,4 +1,4 @@
-<!-- 通讯录item -->
+<!-- 通讯录 item -->
 <template>
   <view class="flex justify-between w-full">
     <!-- 头像 -->
@@ -13,7 +13,7 @@
     <view
       class="h-100rpx grow-1 flex flex-col justify-center border-solid border-b-[0.5px] border-x-0 border-t-0 border-[#E3E2E2]"
     >
-      <!-- 如果是个人 s -->
+      <!-- 如果是个人 -->
       <view v-if="props.item.isLeaf">
         <view class="text-24rpx">{{ props.item.name }}</view>
         <view class="text-22rpx">

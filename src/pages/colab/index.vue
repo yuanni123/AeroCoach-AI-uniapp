@@ -1,3 +1,4 @@
+<!-- 协作界面：用于 bpm 工作流 -->
 <route lang="json5" type="page">
 {
   layout: 'tabbar',

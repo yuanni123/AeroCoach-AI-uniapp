@@ -6,11 +6,11 @@
  *
  * update 2024-10-09
  * 登录之后，会进行页面跳转。在完成页面跳转之前，就需要获取到用户信息
- * 并设置到userStore中。
- * 
+ * 并设置到 userStore 中。
+ *
  * 如何设置当前页面需要校验登录状态？
- * 在router块中设置
- * 
+ * 在 router 块中设置
+ *
  * <route lang="json5">
     {
       layout: 'tabbar',
@@ -60,10 +60,10 @@ const navigateToInterceptor = {
       return option
     }
 
-    // 下面的逻辑跟PC端差不多
+    // 下面的逻辑跟 PC 端差不多
     if (getAccessToken()) {
       if (path === '/pages/login/index') {
-        // 这里写死，避免在login页面中设置了needLogin，导致死循环
+        // 这里写死，避免在 login 页面中设置了 needLogin，导致死循环
         return option
       } else {
         // todo  获取字典数据并保存到本地

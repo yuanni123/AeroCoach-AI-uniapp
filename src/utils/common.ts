@@ -1,5 +1,6 @@
 /**
  * 显示模态弹窗
+ *
  * @param content 提示的标题
  */
 export function showConfirm(content: string) {
@@ -18,6 +19,7 @@ export function showConfirm(content: string) {
 
 /**
  * 显示消息提示框
+ *
  * @param content 提示的标题
  */
 export function toast(content: string) {

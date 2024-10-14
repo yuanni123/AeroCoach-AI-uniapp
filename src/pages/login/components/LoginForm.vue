@@ -73,7 +73,7 @@ import { login, getTenantIdByName } from '@/service/login/LoginAPI'
 import { useUserStore } from '@/store'
 import * as authUtil from '@/utils/auth'
 
-// 提示组件
+// 提示组件 TODO @ Qiksy 讨论：// 提示组件 这种，我们要不放在 useToast()，作为尾注释，简洁一点。
 const toast = useToast()
 
 const focusInput = ref('')
@@ -102,7 +102,7 @@ const loginData = reactive({
   },
 })
 
-// 获取租户 ID
+// 获取租户 ID // TODO @ Qiksy 讨论：这个方法注释，要不用 /** 获取租户 ID */ 高亮的更明显哈。
 const getTenantId = async () => {
   if (loginData.tenantEnable === 'true') {
     const res = (await getTenantIdByName(loginData.loginForm.tenantName)) as string

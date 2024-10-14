@@ -5,8 +5,8 @@ type UserVO = {
   deptId: number
 }
 
+// USER 缓存
 type UserInfoVO = {
-  // USER 缓存
   permissions: string[]
   roles: string[]
   isSetUser: boolean

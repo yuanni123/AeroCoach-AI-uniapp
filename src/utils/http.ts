@@ -6,11 +6,10 @@ import { getEvnBaseUrl } from '@/utils'
 import errorCode from './errorCode'
 
 /*
-  双token刷新说明
-  1. token和tenantId都是在拦截器中赋值
-  2. 后端并不直接更改http statusCode，而是返回一个重新包装后的对象，
-  所以不能使用失败回调函数就行判断token是否过期需要重新获取
-  3. 应该在success中，解析res，如果code是401，则说明token过期，需要重新获取
+  双 token 刷新说明：
+  1. token 和 tenantId 都是在拦截器中赋值
+  2. 后端并不直接更改 http statusCode，而是返回一个重新包装后的对象，所以不能使用失败回调函数就行判断token是否过期需要重新获取
+  3. 应该在 success 中，解析 res，如果 code 是 401，则说明 access token 过期，需要重新获取
 */
 
 // 是否正在刷新中
@@ -115,7 +114,7 @@ export const http = <T>(options: CustomRequestOptions) => {
           reject(errorCode['500'])
         } else if (code !== 0) {
           // 其他的错误
-          // ps：ruoyi-vue-pro 的success 的code，默认是0而不是200
+          // ps：yudao 的 success 的 code，默认是 0 而不是 200
           toast(msg)
           reject(code)
         }

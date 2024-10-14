@@ -1,5 +1,4 @@
 <!-- 工作台图标 -->
-
 <template>
   <view class="flex flex-col items-center gap-1" @click="handleClick">
     <view class="bg-blue-500 rounded-5px w-80rpx h-80rpx flex flex-col items-center justify-center">
