@@ -131,16 +131,16 @@ export const getEvnBaseUrl = () => {
     const {
       miniProgram: { envVersion },
     } = uni.getAccountInfoSync()
-
+    // 开发、体验、正式版 三种不同的小程序都可以配置不同的后端 url
     switch (envVersion) {
       case 'develop':
-        baseUrl = 'https://ukw0y1.laf.run'
+        baseUrl = 'http://localhost:48080/admin-api'
         break
       case 'trial':
-        baseUrl = 'https://ukw0y1.laf.run'
+        baseUrl = 'http://localhost:48080/admin-api'
         break
       case 'release':
-        baseUrl = 'https://ukw0y1.laf.run'
+        baseUrl = 'http://localhost:48080/admin-api'
         break
     }
   }

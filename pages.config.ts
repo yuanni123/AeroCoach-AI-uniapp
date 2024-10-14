@@ -30,28 +30,34 @@ export default defineUniPages({
     list: [
       // 注意tabbar路由需要使用 layout:tabbar 布局
       {
-        pagePath: 'pages/index/index',
-        text: '首页',
-        icon: 'home',
-        iconType: 'wot',
-      },
-      {
-        pagePath: 'pages/about/about',
-        text: '关于',
-        icon: 'i-carbon-code',
+        pagePath: 'pages/message/index',
+        text: '消息',
+        icon: 'i-ic-outline-message',
         iconType: 'unocss',
       },
-      // {
-      //   pagePath: 'pages/my/index',
-      //   text: '我的',
-      //   icon: '/static/logo.svg',
-      //   iconType: 'local',
-      // },
+      {
+        pagePath: 'pages/colab/index',
+        text: '协作',
+        icon: 'i-ic-outline-handshake',
+        iconType: 'unocss',
+      },
+      {
+        pagePath: 'pages/work/index',
+        text: '工作台',
+        icon: 'i-ic-baseline-apps',
+        iconType: 'unocss',
+      },
+      {
+        pagePath: 'pages/contacts/index',
+        text: '通讯录',
+        icon: 'i-ic-baseline-contact-page',
+        iconType: 'unocss',
+      },
       {
         pagePath: 'pages/my/index',
         text: '我的',
-        icon: 'iconfont icon-my',
-        iconType: 'iconfont',
+        icon: 'i-ic-baseline-person',
+        iconType: 'unocss',
       },
     ],
   },
