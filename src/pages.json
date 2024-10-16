@@ -86,6 +86,7 @@
       "path": "pages/login/index",
       "type": "page",
       "style": {
+        "navigationStyle": "custom",
         "navigationBarTitleText": "登录页面"
       }
     },
