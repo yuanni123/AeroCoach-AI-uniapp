@@ -1,6 +1,6 @@
 <!-- 账号密码登录 -->
 <template>
-  <wd-form :model="loginData.loginForm" ref="gennerateForm" class="mt-4">
+  <wd-form :model="loginData.loginForm" ref="gennerateForm">
     <wd-input
       v-model="loginData.loginForm.username"
       prop="username"
@@ -18,7 +18,7 @@
       prefixIcon="lock-on"
     />
 
-    <view class="flex items-center justify-between mt-20rpx">
+    <view class="flex items-center justify-between mt-4">
       <wd-checkbox
         v-model="loginData.loginForm.rememberMe"
         prop="rememberMe"
@@ -26,18 +26,16 @@
       >
         记住
       </wd-checkbox>
-      <a
-        href="#"
-        text="忘记密码"
-        class="decoration-none text-14px text-[var(--wot-color-primary)]"
-      ></a>
+      <navigator url="forget" class="text-[var(--wot-color-primary)]">
+        忘记密码
+      </navigator>
     </view>
 
     <wd-button
       :block="true"
       :round="false"
-      custom-class="mt-40rpx"
-      @click="handleLogin"
+      custom-class="mt-8"
+      @click="handleLogin('userinfo')"
     >
       <text>登录</text>
     </wd-button>
@@ -47,8 +45,8 @@
       :round="false"
       :plain="true"
       type="info"
-      class="mt-20rpx"
-      @click="handleLogin"
+      class="mt-4"
+      @click="handleLogin('phoneIndex')"
     >
       <text>本机号登录</text>
     </wd-button>
@@ -65,14 +63,6 @@
   import { useUserStore } from '@/store'
   import * as authUtil from '@/utils/auth'
 
-  // 提示组件 TODO @ Qiksy 讨论：// 提示组件 这种，我们要不放在 useToast()，作为尾注释，简洁一点。
-  const toast = useToast()
-
-  const focusInput = ref('')
-  const handleInputFocus = (type: string) => {
-    focusInput.value = type
-  }
-
   const props = defineProps({
     agree: {
       type: Boolean,
@@ -80,6 +70,14 @@
       default: false
     }
   })
+
+  // 提示组件 TODO @ Qiksy 讨论：// 提示组件 这种，我们要不放在 useToast()，作为尾注释，简洁一点。
+  const toast = useToast()
+
+  const focusInput = ref('')
+  const handleInputFocus = (type: string) => {
+    focusInput.value = type
+  }
 
   const loginData = reactive({
     isShowPassword: false,
@@ -104,37 +102,40 @@
     }
   }
 
-  const handleLogin = async () => {
-    console.log('账号密码登录')
-    focusInput.value = ''
+  const handleLogin = async (type: string) => {
     if (!props.agree) {
       toast.warning('请阅读并同意《用户协议》和《隐私政策》')
       return
     }
+    if (type === 'userinfo') {
+      focusInput.value = ''
 
-    // 1. 先根据租户名，获取 tenantId
-    await getTenantId()
+      // 1. 先根据租户名，获取 tenantId
+      await getTenantId()
 
-    // todo 校验form数据
-    const res = await login(loginData.loginForm)
-    if (!res) {
-      return
+      // todo 校验form数据
+      const res = await login(loginData.loginForm)
+      if (!res) {
+        return
+      }
+
+      authUtil.setToken(res)
+
+      // 获取用户信息，保存到 store
+      const userStore = useUserStore()
+      await userStore.setUserInfoAction()
+
+      // 暂时先跳到首页
+      uni.switchTab({
+        url: '/pages/work/index'
+      })
+      console.log('登录成功')
+
+      // todo 判断重定向
+
+      // todo 处理页面loading展示
+    } else {
+      uni.navigateTo({ url: '/pages/login/phone-index' })
     }
-
-    authUtil.setToken(res)
-
-    // 获取用户信息，保存到 store
-    const userStore = useUserStore()
-    await userStore.setUserInfoAction()
-
-    // 暂时先跳到首页
-    uni.switchTab({
-      url: '/pages/work/index'
-    })
-    console.log('登录成功')
-
-    // todo 判断重定向
-
-    // todo 处理页面loading展示
   }
 </script>

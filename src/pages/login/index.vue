@@ -8,17 +8,14 @@
 </route>
 
 <template>
-  <view class="h-full">
+  <view class="h-full pb-30 bg-white overflow-auto">
     <!-- banner区域 -->
     <Banner />
 
     <!-- 主要容器区域 -->
-    <!-- 480rpx 是上面banner的高度 -->
-    <view
-      class="h-[calc(100vh-480rpx)] w-full rounded-t-2xl bg-white flex flex-col items-center p-4 box-border"
-    >
+    <view class="p-4">
       <!-- tabs 切换 -->
-      <wd-tabs v-model="tab" custom-class="h-full">
+      <wd-tabs v-model="tab">
         <wd-tab title="用户名登录">
           <LoginForm :agree="agree" />
         </wd-tab>
@@ -26,12 +23,14 @@
           <PhoneLogin />
         </wd-tab>
       </wd-tabs>
+    </view>
 
+    <view class="fixed bottom-0 left-0 right-0 h-30 z-1">
       <!-- 更多登录方式 -->
-      <MoreLoginWays />
+      <MoreLoginWays class="mb-4" />
 
       <!-- 隐私与用户条款 -->
-      <Copyright />
+      <Copyright v-model:agree="agree" />
     </view>
   </view>
 </template>
@@ -48,7 +47,7 @@
   // 用户名登录
   import LoginForm from '@/pages/login/components/LoginForm.vue'
 
-  const tab = ref(1) // tabs的索引
+  const tab = ref(0) // tabs的索引
   const agree = ref(false) // 是否同意协议
 
   onLoad(() => {

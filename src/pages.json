@@ -83,11 +83,32 @@
       }
     },
     {
+      "path": "pages/login/forget",
+      "type": "page",
+      "style": {
+        "navigationBarTitleText": "忘记密码"
+      }
+    },
+    {
       "path": "pages/login/index",
       "type": "page",
       "style": {
         "navigationStyle": "custom",
         "navigationBarTitleText": "登录页面"
+      }
+    },
+    {
+      "path": "pages/login/phone-index",
+      "type": "page",
+      "style": {
+        "navigationBarTitleText": ""
+      }
+    },
+    {
+      "path": "pages/login/registerCode",
+      "type": "page",
+      "style": {
+        "navigationBarTitleText": "获取验证码"
       }
     },
     {
