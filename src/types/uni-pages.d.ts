@@ -7,7 +7,10 @@ interface NavigateToOptions {
   url: "/pages/work/index" |
        "/pages/colab/index" |
        "/pages/contacts/index" |
+       "/pages/login/forget" |
        "/pages/login/index" |
+       "/pages/login/phone-index" |
+       "/pages/login/registerCode" |
        "/pages/message/index" |
        "/pages/my/index";
 }
