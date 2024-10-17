@@ -1,7 +1,7 @@
 <!-- 隐私与用户条款 -->
 <template>
-  <view class="text-[14px] text-[#999] mt-4 h-50rpx flex justify-center">
-    <wd-checkbox class="inline-block" v-model="agree"></wd-checkbox>
+  <view class="pb-2 flex justify-center text-3 text-[#999]">
+    <wd-checkbox v-model="isAgree" @change="toggleAgree" />
     <text>已阅读并同意</text>
     <text class="text-[#0B5EFF]">《用户协议》</text>
     <text>和</text>
@@ -11,5 +11,20 @@
 
 <script lang="ts" setup>
   defineOptions({ name: 'Copyright' })
-  const agree = ref(false)
+  const props = defineProps({
+    agree: {
+      type: Boolean
+    }
+  })
+  const isAgree = ref(props.agree)
+
+  const emits = defineEmits(['update:agree'])
+  /*
+   *@Description: 是否阅读且同意协议
+   *@MethodAuthor: xiaohong
+   *@Date: 2024-10-17 16:08:17
+   */
+  function toggleAgree() {
+    emits('update:agree', isAgree.value)
+  }
 </script>

@@ -4,21 +4,17 @@
     <wd-input
       v-model="loginData.loginForm.phoneNo"
       prefixIcon="phone"
-      type="text"
       placeholder="请输入手机号"
-      custom-class="w-620rpx"
       @focus="() => handleInputFocus('tenantName')"
     />
-    <view class="mt-20rpx text-14px">
+    <view class="mt-5">
       还没有账号？
-      <a
-        href="#"
-        text="忘记密码"
-        class="decoration-none text-14px text-[var(--wot-color-primary)]"
-      />
+      <navigator href="#" class="inline text-[var(--wot-color-primary)]">
+        注册账号
+      </navigator>
     </view>
 
-    <wd-button :block="true" :round="false" custom-class="mt-40rpx">
+    <wd-button :block="true" :round="false" custom-class="mt-8">
       <text>下一步</text>
     </wd-button>
   </wd-form>
