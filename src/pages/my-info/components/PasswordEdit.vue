@@ -1,0 +1,118 @@
+<script setup lang="ts">
+  import { useToast } from 'wot-design-uni'
+
+  const { success: showSuccess, error: showError } = useToast()
+
+  const props = defineProps<{
+    modelValue: boolean
+  }>()
+  const emit = defineEmits(['update:modelValue', 'confirm'])
+
+  const form = reactive({
+    oldPassword: '',
+    newPassword: '',
+    confirmPassword: ''
+  })
+
+  const formRef = ref()
+
+  const rules = {
+    oldPassword: [{ required: true, message: '请输入旧密码' }],
+    newPassword: [
+      { required: true, message: '请输入新密码' },
+      { min: 6, message: '密码长度不能小于6位' }
+    ],
+    confirmPassword: [
+      { required: true, message: '请确认新密码' },
+      {
+        validator: (value: string) => value === form.newPassword,
+        message: '两次输入的密码不一致'
+      }
+    ]
+  }
+
+  const resetForm = () => {
+    form.oldPassword = ''
+    form.newPassword = ''
+    form.confirmPassword = ''
+  }
+
+  const handleClose = () => {
+    emit('update:modelValue', false)
+    resetForm()
+  }
+
+  const handleConfirm = () => {
+    formRef.value.validate().then(({ valid, errors }) => {
+      if (valid) {
+        // 这里可以添加修改密码的逻辑
+        emit('confirm', form)
+        showSuccess({ msg: '密码修改成功' })
+        handleClose()
+      } else {
+        showError({ msg: '请检查输入是否正确' })
+      }
+    })
+  }
+</script>
+
+<template>
+  <wd-popup
+    :model-value="props.modelValue"
+    position="center"
+    @close="handleClose"
+  >
+    <view class="password-edit-container">
+      <view class="password-edit-title">修改密码</view>
+      <wd-form ref="formRef" :model="form" :rules="rules">
+        <wd-input
+          v-model="form.oldPassword"
+          label="旧密码"
+          prop="oldPassword"
+          type="password"
+          placeholder="请输入旧密码"
+        />
+        <wd-input
+          v-model="form.newPassword"
+          label="新密码"
+          prop="newPassword"
+          type="password"
+          placeholder="请输入新密码"
+        />
+        <wd-input
+          v-model="form.confirmPassword"
+          label="确认密码"
+          prop="confirmPassword"
+          type="password"
+          placeholder="请再次输入新密码"
+        />
+      </wd-form>
+      <view class="password-edit-buttons">
+        <wd-button @click="handleClose">取消</wd-button>
+        <wd-button type="primary" @click="handleConfirm">确认</wd-button>
+      </view>
+    </view>
+  </wd-popup>
+</template>
+
+<style scoped lang="scss">
+  .password-edit-container {
+    width: 600rpx;
+    padding: 30rpx;
+    background-color: #fff;
+    border-radius: 16rpx;
+  }
+
+  .password-edit-title {
+    margin-bottom: 30rpx;
+    font-size: 36rpx;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .password-edit-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40rpx;
+  }
+</style>
