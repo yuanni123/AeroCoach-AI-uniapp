@@ -10,6 +10,7 @@
   <view class="my-info-container">
     <view class="header-section">
       <view class="avatar-container">
+        <!-- TODO @dengbo：是不是 <wd-img-cropper /> 会更简洁一点哈；下面其他的也，建议类似这么搞 -->
         <wd-img-cropper
           v-model="show"
           :img-src="src"
@@ -121,11 +122,12 @@
           <template #icon>
             <view class="cell-icon"></view>
           </template>
+          <!-- TODO @芋艿：三方登录搞了后，需要接入下 -->
           <view v-if="isWechatBound" class="wechat-info">
             <image src="/static/images/avatar1.jpg" class="wechat-avatar" />
-            <text class="wechat-nickname">{{
-              wechatInfo.nickName || '用户b8x0m5t5'
-            }}</text>
+            <text class="wechat-nickname">
+              {{ wechatInfo.nickName || '用户b8x0m5t5' }}
+            </text>
             <view class="wechat-unbind"> 解绑 </view>
           </view>
           <view v-else class="wechat-bind"> 未绑定 </view>
@@ -133,9 +135,9 @@
       </wd-cell-group>
 
       <view class="submit-button">
-        <wd-button type="primary" size="large" block @click="handleSubmit"
-          >保存</wd-button
-        >
+        <wd-button type="primary" size="large" block @click="handleSubmit">
+          保存
+        </wd-button>
       </view>
 
       <!-- 添加 PasswordEdit 组件 -->
@@ -153,10 +155,11 @@
   import PasswordEdit from './components/PasswordEdit.vue'
   import {
     getUserProfile,
-    userProfileUpdate,
-    userProfileUpdatePassword
+    updateUserProfile,
+    updateUserProfilePassword
   } from '@/service/my-info/MyInfoAPI'
 
+  // TODO @dengbo：这几个用不到的变量，可以去掉哈
   const message = useMessage()
   const userStore = useUserStore()
 
@@ -199,7 +202,7 @@
       .then(async ({ valid, errors }) => {
         if (valid) {
           // 这里可以添加保存用户信息的逻辑
-          const result = await userProfileUpdate(formData)
+          const result = await updateUserProfile(formData)
           if (!result) {
             return
           }
@@ -219,7 +222,7 @@
 
   async function handlePasswordEditConfirm(formData: any) {
     // 这里可以添加修改密码的逻辑
-    const result = await userProfileUpdatePassword(formData)
+    const result = await updateUserProfilePassword(formData)
     if (!result) {
       return
     }

@@ -12,7 +12,8 @@ interface NavigateToOptions {
        "/pages/login/phone-index" |
        "/pages/login/registerCode" |
        "/pages/message/index" |
-       "/pages/my/index";
+       "/pages/my/index" |
+       "/pages/my-info/index";
 }
 interface RedirectToOptions extends NavigateToOptions {}
 

@@ -44,6 +44,7 @@
 
   const handleConfirm = () => {
     formRef.value.validate().then(({ valid, errors }) => {
+      // TODO @dengbo：建议 if (!valid) showError({ msg: '请检查输入是否正确' })，return；这样的话，整个逻辑会看起来更干净。
       if (valid) {
         // 这里可以添加修改密码的逻辑
         emit('confirm', form)
@@ -59,7 +60,7 @@
 <template>
   <wd-popup
     :model-value="props.modelValue"
-    position="center"
+    position="bottom"
     @close="handleClose"
   >
     <view class="password-edit-container">
@@ -88,7 +89,7 @@
         />
       </wd-form>
       <view class="password-edit-buttons">
-        <wd-button @click="handleClose">取消</wd-button>
+        <wd-button type="info" @click="handleClose">取消</wd-button>
         <wd-button type="primary" @click="handleConfirm">确认</wd-button>
       </view>
     </view>
