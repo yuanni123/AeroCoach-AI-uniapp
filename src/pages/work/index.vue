@@ -25,7 +25,7 @@
       <view class="text-22rpx box-border">系统管理</view>
       <view class="flex flex-wrap gap-6 mt-2">
         <AppItems title="用户管理" icon="i-ic-baseline-account-box" />
-        <AppItems title="角色管理" icon="i-ic-round-person-pin" />
+        <AppItems title="角色管理" icon="i-ic-round-person-pin" link="/pages/role/index"/>
         <AppItems title="菜单管理" icon="i-ic-twotone-list-alt" />
       </view>
     </view>
