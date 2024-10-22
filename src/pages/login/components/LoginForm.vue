@@ -60,7 +60,7 @@
   import { ref, reactive } from 'vue'
   import { useToast } from 'wot-design-uni'
   import { login, getTenantIdByName } from '@/service/login/LoginAPI'
-  import { useUserStore } from '@/store'
+  import { useUserStore, useDictStore } from '@/store'
   import * as authUtil from '@/utils/auth'
 
   const props = defineProps({
@@ -124,7 +124,9 @@
       // 获取用户信息，保存到 store
       const userStore = useUserStore()
       await userStore.setUserInfoAction()
-
+      // todo  后续审批在黑名单拦截器内可删除下列两行代码  黑名单拦截器未配置情况下测试时 获取字典信息，保存到 store
+      const dictStore = useDictStore()
+      await dictStore.setDictMap()
       // 暂时先跳到首页
       uni.switchTab({
         url: '/pages/work/index'

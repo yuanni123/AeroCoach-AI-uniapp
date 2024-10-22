@@ -66,6 +66,14 @@
       }
     },
     {
+      "path": "pages/task/index",
+      "type": "home",
+      "layout": "tabbar",
+      "style": {
+        "navigationBarTitleText": "审批"
+      }
+    },
+    {
       "path": "pages/colab/index",
       "type": "page",
       "layout": "tabbar",

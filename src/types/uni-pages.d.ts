@@ -5,6 +5,7 @@
 
 interface NavigateToOptions {
   url: "/pages/work/index" |
+       "/pages/task/index" |
        "/pages/colab/index" |
        "/pages/contacts/index" |
        "/pages/login/forget" |

@@ -22,7 +22,7 @@
     }
     </route>
  */
-import { useUserStore } from '@/store'
+import { useUserStore, useDictStore } from '@/store'
 import { getNeedLoginPages, needLoginPages as _needLoginPages } from '@/utils'
 import { getAccessToken } from '@/utils/auth'
 
@@ -70,6 +70,11 @@ const navigateToInterceptor = {
 
         // 获取用户的相关信息
         const userStore = useUserStore()
+        // 获取字典数据并保存到本地
+        const dictStore = useDictStore()
+        if (!dictStore.dictInfo.isSetDict) {
+          await dictStore.setDictMap()
+        }
         if (!userStore.userInfo.isSetUser) {
           // todo 显示加载状态
           await userStore.setUserInfoAction()
@@ -83,7 +88,7 @@ const navigateToInterceptor = {
       uni.navigateTo({ url: '/pages/login/index' })
       return option
     }
-  },
+  }
 }
 
 export const routeInterceptor = {
@@ -91,5 +96,5 @@ export const routeInterceptor = {
     uni.addInterceptor('navigateTo', navigateToInterceptor)
     uni.addInterceptor('reLaunch', navigateToInterceptor)
     uni.addInterceptor('redirectTo', navigateToInterceptor)
-  },
+  }
 }
