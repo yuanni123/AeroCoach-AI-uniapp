@@ -97,7 +97,7 @@
   import { getList, deleteRole } from '@/service/role/RoleApi'
   import { onLoad } from '@dcloudio/uni-app'
 
-  // 搜索参数
+  // 搜索参数 // TODO @zeyan：改成 queryParams；因为和 router 的 query 命名上有点重叠，会记错
   const query = ref({
     name: '',
     code: '',
@@ -119,6 +119,7 @@
     console.log('blur')
   }
   // 搜索
+  // TODO @zeyan：建议使用 async
   const search = () => {
     query.value.pageNo = 1
     getList(query.value).then((res) => {
@@ -130,9 +131,11 @@
     query.value.name = ''
   }
 
+  // TODO @zeyan：showFilter
   const showfilter = () => {
     show.value = true
   }
+  // TODO @zeyan：closeFilter；最好保持命名的堆成哈
   const handleClose = () => {
     show.value = false
   }
@@ -142,10 +145,12 @@
   const handleConfirm = (e) => {
     console.log(e)
   }
+
   onLoad(async () => {
     const res = await getList(query.value)
     list.value = res.data
   })
+
   onReachBottom(async () => {
     query.value.pageNo++
     const res = await getList(query.value)

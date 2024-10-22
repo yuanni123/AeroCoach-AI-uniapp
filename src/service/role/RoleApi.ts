@@ -1,5 +1,6 @@
 import { httpGet, httpPost } from '@/utils/http'
 import Mock from 'mockjs'
+
 export interface RoleVO {
   id: number
   name: string
@@ -12,7 +13,9 @@ export interface RoleVO {
   remark: string
   createTime: string
 }
+
 const useMock = import.meta.env.VITE_USE_MOCK === 'true'
+
 export const getList = (query: object) => {
   if (useMock) {
     return new Promise((resolve) => {
@@ -45,9 +48,11 @@ export const getInfo = (id: number): Promise<RoleVO> => {
 export const createRole = (data: object) => {
   return httpPost('/system/role/create', data)
 }
+
 export const updateRole = (data: object) => {
   return httpPost('/system/role/update', data)
 }
+
 export const deleteRole = (id: number) => {
   return httpPost('/system/role/delete' + { id })
 }

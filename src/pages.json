@@ -137,10 +137,7 @@
     },
     {
       "path": "pages/role/index",
-      "type": "page",
-      "style": {
-        "navigationBarTitleText": "角色管理"
-      }
+      "type": "page"
     }
   ],
   "subPackages": []

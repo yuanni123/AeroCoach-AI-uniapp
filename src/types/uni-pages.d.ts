@@ -13,7 +13,8 @@ interface NavigateToOptions {
        "/pages/login/registerCode" |
        "/pages/message/index" |
        "/pages/my/index" |
-       "/pages/my-info/index";
+       "/pages/my-info/index" |
+       "/pages/role/index";
 }
 interface RedirectToOptions extends NavigateToOptions {}
 
