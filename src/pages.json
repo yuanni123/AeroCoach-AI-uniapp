@@ -53,6 +53,12 @@
         "text": "我的",
         "icon": "i-ic-baseline-person",
         "iconType": "unocss"
+      },
+      {
+        "pagePath": "pages/person-center/index",
+        "text": "我的信息",
+        "icon": "i-ic-baseline-person",
+        "iconType": "unocss"
       }
     ]
   },
@@ -133,6 +139,14 @@
       "layout": "default",
       "style": {
         "navigationBarTitleText": "用户信息"
+      }
+    },
+    {
+      "path": "pages/person-center/index",
+      "type": "page",
+      "layout": "tabbar",
+      "style": {
+        "navigationBarTitleText": "我的信息"
       }
     },
     {
