@@ -9,15 +9,27 @@
         <view class="flex justify-between items-center mb-2"
           ><text class="font-bold text-xl text-black truncate w-54">
             {{ item.processInstance.name }}</text
-          ><text
+          >
+          <text
+            v-if="item.status === 1"
+            class="px-2 py-1 rounded-xl bg-indigo-100 text-blue-600 text-sm font-medium"
+            >审批中</text
+          >
+          <text
             v-if="item.status === 2"
             class="px-2 py-1 rounded-xl bg-green-100 text-green-600 text-sm font-medium"
-            >已通过 </text
-          ><text
+            >已通过</text
+          >
+          <text
             v-if="item.status === 3"
             class="px-2 py-1 rounded-xl bg-rose-100 text-rose-600 text-sm font-medium"
-            >不通过
-          </text>
+            >不通过</text
+          >
+          <text
+            v-if="item.status === 4"
+            class="px-2 py-1 rounded-xl bg-orange-100 text-orange-600 text-sm font-medium"
+            >已取消</text
+          >
         </view>
         <view class="w-full truncate mb-2">
           <text class="truncate"

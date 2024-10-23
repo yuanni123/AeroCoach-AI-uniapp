@@ -25,6 +25,11 @@
             class="px-2 py-1 rounded-xl bg-rose-100 text-rose-600 text-sm font-medium"
             >不通过</text
           >
+          <text
+            v-if="item.status === 4"
+            class="px-2 py-1 rounded-xl bg-orange-100 text-orange-600 text-sm font-medium"
+            >已取消</text
+          >
         </view>
         <view class="w-full truncate mb-2">
           <text class="truncate"
