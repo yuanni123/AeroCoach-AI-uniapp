@@ -134,6 +134,10 @@
       "style": {
         "navigationBarTitleText": "用户信息"
       }
+    },
+    {
+      "path": "pages/role/index",
+      "type": "page"
     }
   ],
   "subPackages": []
