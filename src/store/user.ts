@@ -11,8 +11,8 @@ const initState = {
     id: 0,
     avatar: '',
     nickname: '',
-    deptId: 0,
-  },
+    deptId: 0
+  }
 }
 
 export const useUserStore = defineStore(
@@ -33,7 +33,7 @@ export const useUserStore = defineStore(
       const data = await getInfo()
       userInfo.value = {
         ...data,
-        isSetUser: true,
+        isSetUser: true
       }
     }
 
@@ -64,11 +64,11 @@ export const useUserStore = defineStore(
       setUserAvatarAction,
       setUserNicknameAction,
       LogOut,
-      resetState,
+      resetState
     }
   },
   {
     // 持久化
-    persist: true,
-  },
+    persist: true
+  }
 )

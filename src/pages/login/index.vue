@@ -10,24 +10,24 @@
 <template>
   <view class="h-full pb-30 bg-white overflow-auto">
     <!-- banner区域 -->
-    <Banner />
+    <Banner v-model:tenantId="tenantId" />
 
     <!-- 主要容器区域 -->
     <view class="p-4">
       <!-- tabs 切换 -->
       <wd-tabs v-model="tab">
         <wd-tab title="用户名登录">
-          <LoginForm :agree="agree" />
+          <LoginForm :agree="agree" :tenantId="tenantId" />
         </wd-tab>
         <wd-tab title="手机号登录">
-          <PhoneLogin />
+          <PhoneLogin :agree="agree" :tenantId="tenantId" />
         </wd-tab>
       </wd-tabs>
     </view>
 
     <view class="fixed bottom-0 left-0 right-0 h-30 z-1">
       <!-- 更多登录方式 -->
-      <MoreLoginWays class="mb-4" />
+      <MoreLoginWays :agree="agree" :tenantId="tenantId" class="mb-4" />
 
       <!-- 隐私与用户条款 -->
       <Copyright v-model:agree="agree" />
@@ -47,19 +47,10 @@
   // 用户名登录
   import LoginForm from '@/pages/login/components/LoginForm.vue'
 
-  const tab = ref(0) // tabs的索引
-  const agree = ref(false) // 是否同意协议
-
-  onLoad(() => {
-    //
-  })
-
-  onMounted(() => {})
+  // 当前租户id
+  const tenantId = ref('')
+  // tabs的索引
+  const tab = ref(0)
+  // 是否同意协议
+  const agree = ref(false)
 </script>
-
-<style lang="scss" scoped>
-  //
-  .login-bg {
-    background-image: url('/static/images/login-bg.png');
-  }
-</style>
