@@ -1,3 +1,4 @@
+<!-- 我的界面 -->
 <route lang="json5" type="page">
 {
   layout: 'tabbar',
@@ -6,14 +7,14 @@
   }
 }
 </route>
-
 <template>
+  <!-- TODO @芋艿：跟进 person-center/index.vue，替代 my/index.vue 掉 -->
   <view class="main">
     <view class="head-card customer-card">
       <wd-row :gutter="10" style="display: block; height: 50px">
         <wd-col :span="4" style="position: relative; height: 80px">
           <div style="display: block">
-            <wd-img class="avatar" src="/static/images/jdavatar.jpg"> </wd-img>
+            <wd-img class="avatar" src="/static/images/jdavatar.jpg" />
           </div>
           <div style="display: block"></div>
         </wd-col>
@@ -180,7 +181,17 @@
   </view>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  // TODO @runslowly：处理未登录状态
+  // TODO @runslowly：处理已登录的信息
+
+  // TODO @runslowly：https://docs.qq.com/doc/DUGVWbXB0cE1pTFh1，对应第一个板块是（个人信息、站内信）、第二个版本是（联系客服、帮助中心、系统设置）
+  // TODO @runslowly：1、个人信息，跳转到个人信息，就可以了
+  // TODO @站内信：2、弹出个提示就好。后续再单独拆任务
+  // TODO @联系客服：参考文档。就放一个二维码、拨打电话那个。
+  // TODO @帮助中心：参考文档。帮助内容就写死就好了，主要有个列表就 ok 拉
+  // TODO @系统设置：参考文档。重点是支持退出、和关于我们
+</script>
 <style scoped lang="scss">
   .title-flex {
     display: flex;

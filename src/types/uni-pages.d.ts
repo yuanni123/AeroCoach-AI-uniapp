@@ -14,6 +14,7 @@ interface NavigateToOptions {
        "/pages/message/index" |
        "/pages/my/index" |
        "/pages/my-info/index" |
+       "/pages/person-center/index" |
        "/pages/role/index";
 }
 interface RedirectToOptions extends NavigateToOptions {}

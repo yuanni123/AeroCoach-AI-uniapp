@@ -53,12 +53,6 @@
         "text": "我的",
         "icon": "i-ic-baseline-person",
         "iconType": "unocss"
-      },
-      {
-        "pagePath": "pages/person-center/index",
-        "text": "我的信息",
-        "icon": "i-ic-baseline-person",
-        "iconType": "unocss"
       }
     ]
   },
