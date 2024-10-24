@@ -11,8 +11,9 @@
     <view class="text-5 mb-4">验证手机号</view>
     <view class="text-3.5">
       请输入发送至
+      <!-- TODO @芋艿：下面的逻辑，抽到小方法里 -->
       <em>{{ phoneNo.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1****$2') }}</em>
-      的6位验证码,有效期10分钟。如未收到,请重新获取验证码
+      的 6 位验证码,有效期 10 分钟。如未收到,请重新获取验证码
     </view>
 
     <!-- 密码输入框 -->
@@ -38,18 +39,13 @@
   import { useToast } from 'wot-design-uni'
   import { getCode as getCodeApi } from '@/service/login/LoginAPI'
 
-  // 提示组件
-  const toast = useToast()
-  // 手机号
-  const phoneNo = ref()
-  // 验证码
-  const code = ref()
-  // 定时器
-  const timer = ref(0)
+  const toast = useToast() // 提示组件
+  const phoneNo = ref() // 手机号
+  const code = ref() // 验证码
+  const timer = ref(0) // 定时器
   const loadTime = ref(3)
   const codeDisabled = ref(true)
-  // 数字键盘
-  const showKeyboard = ref(true)
+  const showKeyboard = ref(true) // 数字键盘
 
   function getTime() {
     loadTime.value--
@@ -60,11 +56,8 @@
     }
   }
 
-  /*
-   *@Description: 获取验证码
-   *@MethodAuthor: xiaohong
-   *@Date: 2024-10-23 16:50:57
-   */
+  /** 获取验证码 */
+  // TODO @xiaohong：使用 async 改成同步的，减少 callback 哈
   function getCode() {
     toast.loading('获取验证码......')
     getCodeApi({
@@ -82,6 +75,7 @@
       })
   }
 
+  /** 初始化 */
   onLoad((option) => {
     phoneNo.value = option.phoneNo
     code.value = option.code

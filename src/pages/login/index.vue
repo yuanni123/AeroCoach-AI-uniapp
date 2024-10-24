@@ -47,10 +47,7 @@
   // 用户名登录
   import LoginForm from '@/pages/login/components/LoginForm.vue'
 
-  // 当前租户id
-  const tenantId = ref('')
-  // tabs的索引
-  const tab = ref(0)
-  // 是否同意协议
-  const agree = ref(false)
+  const tenantId = ref('') // 当前租户 ID
+  const tab = ref(0) // tabs 的索引
+  const agree = ref(false) // 是否同意协议
 </script>

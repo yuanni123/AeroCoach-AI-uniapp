@@ -6,6 +6,7 @@
         <text class="text-8 font-700">你好</text>
       </view>
       <view class="mt-4">
+        <!-- TODO @芋艿：这里后续把“芋道快速开发平台”作为占位符 -->
         <text class="text-6">欢迎登录芋道快速开发平台</text>
       </view>
     </view>
@@ -51,21 +52,15 @@
 
   const emits = defineEmits(['update:tenantId'])
 
-  // loading
-  const loading = ref(false)
-  // 租户列表
-  const tenantList = ref([])
-  // 当前租户
+  const loading = ref(false) // loading
+  const tenantList = ref([]) // 租户列表
   const currentTenant = ref<{ label: string; value: string }>({
     label: '',
     value: ''
-  })
+  }) // 当前租户
 
-  /*
-   *@Description: 获取租户列表
-   *@MethodAuthor: xiaohong
-   *@Date: 2024-10-21 17:16:27
-   */
+  /** 获取租户列表 */
+  // TODO @xiaohong：使用 async 改成同步的，减少 callback 哈
   function getTenantList() {
     loading.value = true
     getTenants()
@@ -77,16 +72,13 @@
       })
   }
 
-  /*
-   *@Description: 选择租户信息
-   *@MethodAuthor: xiaohong
-   *@Date: 2024-10-21 17:17:20
-   */
+  /** 选择租户信息 */
   function selectTenant({ selectedItems }) {
     currentTenant.value = selectedItems
     emits('update:tenantId', selectedItems.value)
   }
 
+  /** 初始化 */
   onMounted(() => {
     getTenantList()
   })
