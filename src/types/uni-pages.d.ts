@@ -9,7 +9,7 @@ interface NavigateToOptions {
        "/pages/contacts/index" |
        "/pages/login/forget" |
        "/pages/login/index" |
-       "/pages/login/phone-index" |
+       "/pages/login/phoneIndex" |
        "/pages/login/registerCode" |
        "/pages/message/index" |
        "/pages/my/index" |

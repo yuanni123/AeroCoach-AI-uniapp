@@ -17,6 +17,7 @@ import UnoCSS from 'unocss/vite'
 import AutoImport from 'unplugin-auto-import/vite'
 import { visualizer } from 'rollup-plugin-visualizer'
 import ViteRestart from 'vite-plugin-restart'
+import Vuejsx from '@vitejs/plugin-vue-jsx'
 
 // https://vitejs.dev/config/
 export default ({ command, mode }) => {
@@ -42,7 +43,7 @@ export default ({ command, mode }) => {
     VITE_DELETE_CONSOLE,
     VITE_SHOW_SOURCEMAP,
     VITE_APP_PROXY,
-    VITE_APP_PROXY_PREFIX,
+    VITE_APP_PROXY_PREFIX
   } = env
   console.log('环境变量 env -> ', env)
 
@@ -56,7 +57,7 @@ export default ({ command, mode }) => {
         // homePage 通过 vue 文件的 route-block 的type="home"来设定
         // pages 目录为 src/pages，分包目录不能配置在pages目录下
         // subPackages: ['src/pages-sub'], // 是个数组，可以配置多个，但是不能为pages里面的目录
-        dts: 'src/types/uni-pages.d.ts',
+        dts: 'src/types/uni-pages.d.ts'
       }),
       UniLayouts(),
       UniPlatform(),
@@ -73,27 +74,31 @@ export default ({ command, mode }) => {
           if (plugin && plugin.api && plugin.api.options) {
             plugin.api.options.devToolsEnabled = false
           }
-        },
+        }
       },
+      Vuejsx(),
       UnoCSS(),
       AutoImport({
         imports: ['vue', 'uni-app'],
         dts: 'src/types/auto-import.d.ts',
         dirs: ['src/hooks'], // 自动导入 hooks
         eslintrc: { enabled: true },
-        vueTemplate: true, // default false
+        vueTemplate: true // default false
       }),
 
       ViteRestart({
         // 通过这个插件，在修改vite.config.js文件则不需要重新运行也生效配置
-        restart: ['vite.config.js'],
+        restart: ['vite.config.js']
       }),
       // h5环境增加 BUILD_TIME 和 BUILD_BRANCH
       UNI_PLATFORM === 'h5' && {
         name: 'html-transform',
         transformIndexHtml(html) {
-          return html.replace('%BUILD_TIME%', dayjs().format('YYYY-MM-DD HH:mm:ss'))
-        },
+          return html.replace(
+            '%BUILD_TIME%',
+            dayjs().format('YYYY-MM-DD HH:mm:ss')
+          )
+        }
       },
       // 打包分析插件，h5 + 生产环境才弹出
       UNI_PLATFORM === 'h5' &&
@@ -102,12 +107,12 @@ export default ({ command, mode }) => {
           filename: './node_modules/.cache/visualizer/stats.html',
           open: true,
           gzipSize: true,
-          brotliSize: true,
-        }),
+          brotliSize: true
+        })
     ],
     define: {
       __UNI_PLATFORM__: JSON.stringify(UNI_PLATFORM),
-      __VITE_APP_PROXY__: JSON.stringify(VITE_APP_PROXY),
+      __VITE_APP_PROXY__: JSON.stringify(VITE_APP_PROXY)
     },
     css: {
       postcss: {
@@ -116,15 +121,15 @@ export default ({ command, mode }) => {
           //   // 指定目标浏览器
           //   overrideBrowserslist: ['> 1%', 'last 2 versions'],
           // }),
-        ],
-      },
+        ]
+      }
     },
 
     resolve: {
       alias: {
         '@': path.join(process.cwd(), './src'),
-        '@img': path.join(process.cwd(), './src/static/images'),
-      },
+        '@img': path.join(process.cwd(), './src/static/images')
+      }
     },
     server: {
       host: '0.0.0.0',
@@ -136,10 +141,11 @@ export default ({ command, mode }) => {
             [VITE_APP_PROXY_PREFIX]: {
               target: VITE_SERVER_BASEURL,
               changeOrigin: true,
-              rewrite: (path) => path.replace(new RegExp(`^${VITE_APP_PROXY_PREFIX}`), ''),
-            },
+              rewrite: (path) =>
+                path.replace(new RegExp(`^${VITE_APP_PROXY_PREFIX}`), '')
+            }
           }
-        : undefined,
+        : undefined
     },
     build: {
       // 方便非h5端调试
@@ -150,9 +156,9 @@ export default ({ command, mode }) => {
       terserOptions: {
         compress: {
           drop_console: VITE_DELETE_CONSOLE === 'true',
-          drop_debugger: true,
-        },
-      },
-    },
+          drop_debugger: true
+        }
+      }
+    }
   })
 }

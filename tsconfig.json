@@ -3,6 +3,7 @@
     "composite": true,
     "skipLibCheck": true,
     "module": "ESNext",
+    "jsx": "preserve",
     "moduleResolution": "Node",
     "resolveJsonModule": true,
     "noImplicitThis": true,
