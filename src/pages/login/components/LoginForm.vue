@@ -66,25 +66,23 @@
   import * as authUtil from '@/utils/auth'
 
   const props = defineProps({
-    // 租户id
     tenantId: {
+      // 租户 ID
       type: String
     },
-    // 同意登录协议
     agree: {
+      // 同意登录协议
       type: Boolean,
       required: true,
       default: false
     }
   })
 
-  // 提示组件 TODO @ Qiksy 讨论：// 提示组件 这种，我们要不放在 useToast()，作为尾注释，简洁一点。
-  const toast = useToast()
-  // formRef
-  const loginForm = ref()
-  // 登录信息
+  const toast = useToast() // 提示组件 TODO @ Qiksy 讨论：// 提示组件 这种，我们要不放在 useToast()，作为尾注释，简洁一点。
+  const loginForm = ref() // 登录表单 Ref
   const loginData = reactive({
-    isShowPassword: false,
+    // 登录信息
+    isShowPassword: false, // 是否展示密码
     captchaEnable: import.meta.env.VITE_APP_CAPTCHA_ENABLE,
     tenantEnable: import.meta.env.VITE_APP_TENANT_ENABLE,
     loginForm: {
@@ -96,14 +94,18 @@
     }
   })
 
+  /** 执行登录 */
   const handleLogin = (type: string) => {
     if (!props.agree) {
       toast.warning('请阅读并同意《用户协议》和《隐私政策》')
       return
-    } else if (!props.tenantId) {
+    }
+    if (!props.tenantId) {
       toast.warning('请先选择租户!')
       return
     }
+    // TODO @xiaohong：建议这种 if (type == 'userinfo') 这种，符合条件，处理完，就 return。就是常说的 if return 原则
+    // TODO @xiaohong：改成 await 形式哈；这样 callback 层级浅一点
     if (type === 'userinfo') {
       loginForm.value
         .validate()
@@ -120,6 +122,7 @@
               await userStore.setUserInfoAction()
               toast.close()
               // 暂时先跳到首页
+              // TODO @xiaohong：可以研究下，做个登录的 redirect_uri 机制哇？
               uni.switchTab({
                 url: '/pages/work/index'
               })

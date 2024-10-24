@@ -1,10 +1,7 @@
 import { http, httpGet, httpPost } from '@/utils/http'
 
-/*
- *@Description: 获取租户列表
- *@MethodAuthor: xiaohong
- *@Date: 2024-10-23 11:05:06
- */
+// TODO @xiaohong：可以用 mockjs 哈。项目已经使用了
+/** 获取租户列表 */
 export const getTenants = () => {
   return new Promise((resolve) => {
     setTimeout(() => {
@@ -20,11 +17,8 @@ export const getTenants = () => {
   })
 }
 
-/*
- *@Description: 获取验证码
- *@MethodAuthor: xiaohong
- *@Date: 2024-10-23 11:32:54
- */
+// TODO @xiaohong：可以用 mockjs 哈。项目已经使用了
+/** 获取验证码 */
 export const getCode = (data: Recordable) => {
   return new Promise((resolve) => {
     setTimeout(() => {
@@ -33,7 +27,8 @@ export const getCode = (data: Recordable) => {
   })
 }
 
-export const login = (data) => {
+/**  账号 + 密码登录 */
+export const login = (data: object) => {
   return http({
     url: '/system/auth/login',
     method: 'POST',
@@ -41,10 +36,12 @@ export const login = (data) => {
   })
 }
 
+/** 退出 */
 export const loginOut = () => {
   return httpPost('/system/auth/logout')
 }
 
+/** 获取用户信息 */
 export const getInfo = (): Promise<UserInfoVO> => {
   return httpGet<UserInfoVO>('/system/auth/get-permission-info')
 }

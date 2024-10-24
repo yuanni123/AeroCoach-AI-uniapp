@@ -43,44 +43,40 @@
   defineOptions({ name: 'PhoneLogin' })
 
   const props = defineProps({
-    // 租户id
     tenantId: {
+      // 租户 ID
       type: String
     },
-    // 同意登录协议
     agree: {
+      // 同意登录协议
       type: Boolean,
       required: true,
       default: false
     }
   })
 
-  // 提示组件
-  const toast = useToast()
-  // form ref
-  const loginForm = ref()
-  // 登录数据
+  const toast = useToast() // 提示组件
+  const loginForm = ref() // form ref
   const loginData = reactive({
+    // 登录数据
     loginForm: {
       tenantId: props.tenantId,
       phoneNo: ''
     }
   })
 
-  /*
-   *@Description: 获取验证码
-   *@MethodAuthor: xiaohong
-   *@Date: 2024-10-23 11:01:14
-   */
+  /** 获取验证码 */
   function getCode() {
     if (!props.agree) {
       toast.warning('请阅读并同意《用户协议》和《隐私政策》')
       return
-    } else if (!props.tenantId) {
+    }
+    if (!props.tenantId) {
       toast.warning('请先选择租户!')
       return
     }
 
+    // TODO @xiaohong：可以 async 改成同步的，减少 callback 哈
     loginForm.value.validate().then(({ valid, errors }) => {
       if (valid) {
         toast.loading('获取验证码......')
