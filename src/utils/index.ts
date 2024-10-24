@@ -61,7 +61,7 @@ export const getUrlObj = (url: string) => {
   if (!queryStr) {
     return {
       path,
-      query: {},
+      query: {}
     }
   }
   const query: Record<string, string> = {}
@@ -84,8 +84,8 @@ export const getAllPages = (key = 'needLogin') => {
       .filter((page) => !key || page[key])
       .map((page) => ({
         ...page,
-        path: `/${page.path}`,
-      })),
+        path: `/${page.path}`
+      }))
   ]
   // 这里处理分包
   const subPages: any[] = []
@@ -98,7 +98,7 @@ export const getAllPages = (key = 'needLogin') => {
       .forEach((page: { path: string } & Record<string, any>) => {
         subPages.push({
           ...page,
-          path: `/${root}/${page.path}`,
+          path: `/${root}/${page.path}`
         })
       })
   })
@@ -111,13 +111,16 @@ export const getAllPages = (key = 'needLogin') => {
  * 得到所有的需要登录的pages，包括主包和分包的
  * 只得到 path 数组
  */
-export const getNeedLoginPages = (): string[] => getAllPages('needLogin').map((page) => page.path)
+export const getNeedLoginPages = (): string[] =>
+  getAllPages('needLogin').map((page) => page.path)
 
 /**
  * 得到所有的需要登录的pages，包括主包和分包的
  * 只得到 path 数组
  */
-export const needLoginPages: string[] = getAllPages('needLogin').map((page) => page.path)
+export const needLoginPages: string[] = getAllPages('needLogin').map(
+  (page) => page.path
+)
 
 /**
  * 根据微信小程序当前环境，判断应该获取的BaseUrl
@@ -129,7 +132,7 @@ export const getEvnBaseUrl = () => {
   // 小程序端环境区分
   if (isMp) {
     const {
-      miniProgram: { envVersion },
+      miniProgram: { envVersion }
     } = uni.getAccountInfoSync()
     // 开发、体验、正式版 三种不同的小程序都可以配置不同的后端 url
     switch (envVersion) {
@@ -158,7 +161,7 @@ export const getEvnBaseUploadUrl = () => {
   // 小程序端环境区分
   if (isMp) {
     const {
-      miniProgram: { envVersion },
+      miniProgram: { envVersion }
     } = uni.getAccountInfoSync()
 
     switch (envVersion) {

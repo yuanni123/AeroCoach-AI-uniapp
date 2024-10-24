@@ -40,6 +40,8 @@
       <text>登录</text>
     </wd-button>
 
+    <!-- 除H5本机号一键登录 -->
+    <!-- #ifndef H5 -->
     <wd-button
       :block="true"
       :round="false"
@@ -50,6 +52,7 @@
     >
       <text>本机号登录</text>
     </wd-button>
+    <!-- #endif -->
 
     <!-- 提示组件 -->
     <wd-toast />
@@ -59,6 +62,7 @@
 <script setup lang="ts">
   import { useToast } from 'wot-design-uni'
   import { login } from '@/service/login/LoginAPI'
+  import { currRoute } from '@/utils'
   import { useUserStore, useDictStore } from '@/store'
   import * as authUtil from '@/utils/auth'
 
@@ -92,7 +96,7 @@
   })
 
   /** 执行登录 */
-  const handleLogin = (type: string) => {
+  const handleLogin = async (type: string) => {
     if (!props.agree) {
       toast.warning('请阅读并同意《用户协议》和《隐私政策》')
       return
@@ -103,41 +107,31 @@
     }
     // TODO @xiaohong：建议这种 if (type == 'userinfo') 这种，符合条件，处理完，就 return。就是常说的 if return 原则
     // TODO @xiaohong：改成 await 形式哈；这样 callback 层级浅一点
+    const { afterLogin } = useUserStore()
     if (type === 'userinfo') {
-      loginForm.value
-        .validate()
-        .then(async ({ valid, errors }) => {
-          if (valid) {
-            try {
-              toast.loading('登录中...')
-              // todo 校验form数据
-              const res = await login(loginData.loginForm)
-              // 设置token
-              authUtil.setToken(res)
-              // 获取用户信息，保存到 store
-              const userStore = useUserStore()
-              await userStore.setUserInfoAction()
-              toast.close()
-
-              // TODO @芋艿：dicttag 机制
-              // todo  后续审批在黑名单拦截器内可删除下列两行代码  黑名单拦截器未配置情况下测试时 获取字典信息，保存到 store
-              const dictStore = useDictStore()
-              await dictStore.setDictMap()
-              // 暂时先跳到首页
-              // TODO @xiaohong：可以研究下，做个登录的 redirect_uri 机制哇？
-              uni.switchTab({
-                url: '/pages/work/index'
-              })
-            } catch (error) {
-              toast.close()
-            }
-          }
-        })
-        .catch((e) => {
-          console.log(e)
-        })
-    } else {
-      uni.navigateTo({ url: '/pages/login/phone-index' })
+      try {
+        // 校验表单
+        const { valid } = await loginForm.value.validate()
+        if (valid) {
+          toast.loading('登录中...')
+          // 调用登录接口
+          const data = ((await login(loginData.loginForm)) as Recordable)?.data
+          // 登录成功后的回调
+          afterLogin(data)
+        }
+      } catch (error) {
+        console.log(error)
+      } finally {
+        toast.close()
+      }
+      return
     }
+    uni.login({
+      provider: 'univerify',
+      univerifyStyle: {
+        fullScreen: true
+      }
+    })
+    // uni.navigateTo({ url: '/pages/login/phoneIndex' })
   }
 </script>

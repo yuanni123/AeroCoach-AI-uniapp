@@ -60,16 +60,16 @@
   }) // 当前租户
 
   /** 获取租户列表 */
-  // TODO @xiaohong：使用 async 改成同步的，减少 callback 哈
-  function getTenantList() {
-    loading.value = true
-    getTenants()
-      .then((res: []) => {
-        tenantList.value = res
-      })
-      .finally(() => {
-        loading.value = false
-      })
+  async function getTenantList() {
+    try {
+      loading.value = true
+      const res = (await getTenants()) as []
+      tenantList.value = res
+    } catch (error) {
+      console.log(error)
+    } finally {
+      loading.value = false
+    }
   }
 
   /** 选择租户信息 */

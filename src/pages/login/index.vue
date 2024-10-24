@@ -26,8 +26,10 @@
     </view>
 
     <view class="fixed bottom-0 left-0 right-0 h-30 z-1">
+      <!-- #ifndef H5 -->
       <!-- 更多登录方式 -->
       <MoreLoginWays :agree="agree" :tenantId="tenantId" class="mb-4" />
+      <!-- #endif -->
 
       <!-- 隐私与用户条款 -->
       <Copyright v-model:agree="agree" />
