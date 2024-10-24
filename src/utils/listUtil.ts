@@ -1,4 +1,5 @@
 // 根据字段值，归类二维数组
+// TODO @芋艿：暂时没用到
 export const groupByField = <T extends { [key: string]: any }>(
   items: T[],
   fieldName: string

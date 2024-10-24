@@ -1,4 +1,5 @@
 <!-- 审批界面：用于 bpm 工作流 -->
+<!-- TODO @芋艿：替代 pages/colab/index -->
 <route lang="json5" type="home">
 {
   layout: 'tabbar',
@@ -21,6 +22,8 @@
         </block>
       </wd-tabs>
       <view class="h-full w-full">
+        <!-- TODO @alwayssuper：最好用更明确的条件。例如说 [0, 1].include(state.tabIndex)。 -->
+        <!-- TODO @alwayssuper：clean 貌似爆红了。 -->
         <wd-search
           v-model="state.search.keyword"
           :placeholder="
@@ -40,6 +43,7 @@
       <DoneList :pagination="state.pagination" v-if="state.tabIndex === 1" />
       <CopyList :pagination="state.pagination" v-if="state.tabIndex === 2" />
       <MyTaskList :pagination="state.pagination" v-if="state.tabIndex === 3" />
+      <!-- TODO @alwayssuper：是不是要把 state.loadStatus 也加到 v-if 里哈 -->
       <wd-status-tip
         v-if="state.pagination.total === 0"
         image="/static/images/empty.png"
@@ -52,6 +56,7 @@
       @reload="loadMore"
     />
   </view>
+  <!-- TODO @alwayssuper：handleClose9 爆红 -->
   <wd-popup
     v-model="state.showPopup"
     position="bottom"
@@ -59,6 +64,7 @@
     custom-style="height: 250px; display: flex; flex-direction: column; justify-content: space-between;padding:20px 5px 100px 5px;"
     @close="handleClose9"
   >
+    <!-- TODO @alwayssuper：handleConfirmPeriod 爆红 -->
     <view>
       <wd-datetime-picker
         v-if="state.tabIndex === 0 || state.tabIndex === 1"
@@ -121,16 +127,16 @@
   import _ from 'lodash'
   import { formatTimestamps } from '@/utils/dateUtil'
   const state = reactive({
-    tabs: ['待办', '已办', '抄送我', '已发送'], // tabs的标题
-    tabIndex: 0, // tabs的索引
-    toDoSum: 0, // tabs的待办流程总数
+    tabs: ['待办', '已办', '抄送我', '已发起'], // tabs的标题 TODO @@alwayssuper 中英文之间，需要空格。https://github.com/ruanyf/document-style-guide
+    tabIndex: 0, // tabs 的索引
+    toDoSum: 0, // tabs 的待办流程总数 TODO @alwayssuper 变量建议用 todoCount。因为不是求和，而是待办数量
     showPopup: false, // 筛选弹窗控制
     categoryList: [], // 流程分类列表
     search: {
       keyword: '', // 关键词
-      processStatus: undefined, // 流程状态的索引
-      processClass: undefined, // 流程分类的索引
-      taskPeriod: [] // 流程所在时间范围
+      processStatus: undefined, // 流程状态的索引 TODO @alwayssuper，改成 status
+      processClass: undefined, // 流程分类的索引 TODO @alwayssuper，改成 categoryId
+      taskPeriod: [] // 流程所在时间范围 TODO @alwayssuper createTime，和后端的字段一直，会好维护点
     },
     pagination: {
       list: [],
@@ -140,13 +146,17 @@
     }, // 流程列表
     loadStatus: ''
   })
+
+  // TODO @alwayssuper 建议用 name。tabName。这样，它可以是 todo、done、copy、myTask
   // 选中tab
   function onTabsChange(e: { index: number }) {
     state.tabIndex = e.index
     paginationNull()
+    // TODO @alwayssuper：tab 切换的时候，是不是不用去掉搜搜条件哈。
     keywordNull()
     loadDataAccordingToTab()
   }
+  // TODO @alwayssuper：注释使用 /** */ 主要 idea 可以高亮的更明显哈
   // 重头加载代码
   function paginationNull() {
     state.pagination.list = []
@@ -154,7 +164,9 @@
     state.pagination.pageNo = 1
     state.pagination.pageSize = 6
   }
+  // TODO @alwayssuper：方法和方法之间，最后有空行，这样，看起来更清晰。
   // 初始化搜索信息
+  // TODO @alwayssuper：resetSearch，会更好点。
   function keywordNull() {
     state.search.keyword = ''
     state.search.processClass = undefined
@@ -162,6 +174,7 @@
     state.search.taskPeriod = []
   }
   // 根据tab加载数据
+  // TODO @alwayssuper：loadData 就好啦。
   function loadDataAccordingToTab() {
     switch (state.tabIndex) {
       case 0:
@@ -193,6 +206,7 @@
   // 获取待办流程列表
   const getTaskTodoList = async () => {
     setLoadingStatus()
+    // TODO @alwayssuper：最好 try catch。万一请求失败。参考后端 vue3 的写法
     const data = await getTaskTodoPage({
       pageNo: state.pagination.pageNo,
       pageSize: state.pagination.pageSize,
@@ -254,7 +268,7 @@
     const data = await getCategorySimpleList()
 
     // todo 可以做个专门适配的钩子函数
-    // 转换为该ui组件选取器的属性
+    // 转换为该 ui 组件选取器的属性
     data.forEach((category: CategoryVO) => {
       state.categoryList.push({
         label: category.name,
@@ -278,5 +292,7 @@
   onReachBottom(() => {
     loadMore()
   })
+
+  // TODO @alwayssuper：貌似进入界面的时候，会查询两次列表
 </script>
 <style lang="scss" scoped></style>

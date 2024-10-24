@@ -71,6 +71,7 @@ const navigateToInterceptor = {
         // 获取用户的相关信息
         const userStore = useUserStore()
         // 获取字典数据并保存到本地
+        // TODO @芋艿：dictStore 的 review
         const dictStore = useDictStore()
         if (!dictStore.dictInfo.isSetDict) {
           await dictStore.setDictMap()

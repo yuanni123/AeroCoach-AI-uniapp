@@ -1,4 +1,5 @@
 // 获取日期和当前日期的相差的时间
+// TODO @芋艿：后续的时间封装
 export const getTimeDifference = (inputTimestamp: number): string => {
   // 获取当前日期和时间
   const currentDate = new Date()
