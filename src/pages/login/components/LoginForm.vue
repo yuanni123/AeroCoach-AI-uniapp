@@ -40,6 +40,8 @@
       <text>登录</text>
     </wd-button>
 
+    <!-- 除H5本机号一键登录 -->
+    <!-- #ifndef H5 -->
     <wd-button
       :block="true"
       :round="false"
@@ -50,6 +52,7 @@
     >
       <text>本机号登录</text>
     </wd-button>
+    <!-- #endif -->
 
     <!-- 提示组件 -->
     <wd-toast />
@@ -129,7 +132,13 @@
           console.log(e)
         })
     } else {
-      uni.navigateTo({ url: '/pages/login/phone-index' })
+      uni.login({
+        provider: 'univerify',
+        univerifyStyle: {
+          fullScreen: true
+        }
+      })
+      // uni.navigateTo({ url: '/pages/login/phoneIndex' })
     }
   }
 </script>
