@@ -83,7 +83,7 @@ const navigateToInterceptor = {
       uni.navigateTo({ url: '/pages/login/index' })
       return option
     }
-  },
+  }
 }
 
 export const routeInterceptor = {
@@ -91,5 +91,5 @@ export const routeInterceptor = {
     uni.addInterceptor('navigateTo', navigateToInterceptor)
     uni.addInterceptor('reLaunch', navigateToInterceptor)
     uni.addInterceptor('redirectTo', navigateToInterceptor)
-  },
+  }
 }

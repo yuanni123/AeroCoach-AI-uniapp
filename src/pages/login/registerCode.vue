@@ -11,8 +11,7 @@
     <view class="text-5 mb-4">验证手机号</view>
     <view class="text-3.5">
       请输入发送至
-      <!-- TODO @芋艿：下面的逻辑，抽到小方法里 -->
-      <em>{{ phoneNo.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1****$2') }}</em>
+      <em>{{ phoneNumber }}</em>
       的 6 位验证码,有效期 10 分钟。如未收到,请重新获取验证码
     </view>
 
@@ -47,6 +46,10 @@
   const codeDisabled = ref(true)
   const showKeyboard = ref(true) // 数字键盘
 
+  const phoneNumber = computed(() =>
+    phoneNo.value.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1****$2')
+  )
+
   function getTime() {
     loadTime.value--
     if (loadTime.value === 0) {
@@ -56,23 +59,23 @@
     }
   }
 
-  /** 获取验证码 */
-  // TODO @xiaohong：使用 async 改成同步的，减少 callback 哈
-  function getCode() {
-    toast.loading('获取验证码......')
-    getCodeApi({
-      phoneNo: phoneNo.value
-    })
-      .then((code) => {
-        loadTime.value = 60
-        codeDisabled.value = true
-        showKeyboard.value = true
-        timer.value = setInterval(getTime, 1000)
-        toast.loading({ msg: '验证码已发送......', duration: 2000 })
+  /*
+   *@Description: 获取验证码
+   *@MethodAuthor: xiaohong
+   *@Date: 2024-10-24 15:53:38
+   */
+  async function getCode() {
+    try {
+      toast.loading('获取验证码......')
+      const code = await getCodeApi({
+        phoneNo: phoneNo.value
       })
-      .finally(() => {
-        // toast.close()
-      })
+      loadTime.value = 60
+      codeDisabled.value = true
+      showKeyboard.value = true
+      timer.value = setInterval(getTime, 1000)
+      toast.loading({ msg: '验证码已发送......', duration: 2000 })
+    } catch (error) {}
   }
 
   /** 初始化 */

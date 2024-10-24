@@ -66,7 +66,7 @@
   })
 
   /** 获取验证码 */
-  function getCode() {
+  async function getCode() {
     if (!props.agree) {
       toast.warning('请阅读并同意《用户协议》和《隐私政策》')
       return
@@ -76,21 +76,19 @@
       return
     }
 
-    // TODO @xiaohong：可以 async 改成同步的，减少 callback 哈
-    loginForm.value.validate().then(({ valid, errors }) => {
+    try {
+      const { valid } = await loginForm.value.validate()
       if (valid) {
         toast.loading('获取验证码......')
-        getCodeApi(loginData.loginForm)
-          .then((code) => {
-            console.log(code)
-            uni.navigateTo({
-              url: `/pages/login/registerCode?phoneNo=${loginData.loginForm.phoneNo}&code=${code}`
-            })
-          })
-          .finally(() => {
-            toast.close()
-          })
+        const code = await getCodeApi(loginData.loginForm)
+        uni.navigateTo({
+          url: `/pages/login/registerCode?phoneNo=${loginData.loginForm.phoneNo}&code=${code}`
+        })
       }
-    })
+    } catch (error) {
+      console.log(error)
+    } finally {
+      toast.close()
+    }
   }
 </script>
