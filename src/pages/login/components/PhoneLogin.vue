@@ -78,15 +78,18 @@
 
     try {
       const { valid } = await loginForm.value.validate()
-      if (valid) {
-        toast.loading('获取验证码......')
-        const code = await getCodeApi(loginData.loginForm)
-        uni.navigateTo({
-          url: `/pages/login/registerCode?phoneNo=${loginData.loginForm.phoneNo}&code=${code}`
-        })
+      if (!valid) {
+        return
       }
+
+      // 获取验证码
+      toast.loading('获取验证码......')
+      const code = await getCodeApi(loginData.loginForm)
+      await uni.navigateTo({
+        url: `/pages/login/registerCode?phoneNo=${loginData.loginForm.phoneNo}&code=${code}`
+      })
     } catch (error) {
-      console.log(error)
+      console.error('[getCode][获取验证码异常]', error)
     } finally {
       toast.close()
     }

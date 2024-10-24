@@ -62,9 +62,7 @@
 <script setup lang="ts">
   import { useToast } from 'wot-design-uni'
   import { login } from '@/service/login/LoginAPI'
-  import { currRoute } from '@/utils'
-  import { useUserStore, useDictStore } from '@/store'
-  import * as authUtil from '@/utils/auth'
+  import { useUserStore } from '@/store'
 
   const props = defineProps({
     tenantId: {
@@ -79,7 +77,7 @@
     }
   })
 
-  const toast = useToast() // 提示组件 TODO @ Qiksy 讨论：// 提示组件 这种，我们要不放在 useToast()，作为尾注释，简洁一点。
+  const toast = useToast() // 提示组件
   const loginForm = ref() // 登录表单 Ref
   const loginData = reactive({
     // 登录信息
@@ -105,28 +103,33 @@
       toast.warning('请先选择租户!')
       return
     }
-    // TODO @xiaohong：建议这种 if (type == 'userinfo') 这种，符合条件，处理完，就 return。就是常说的 if return 原则
-    // TODO @xiaohong：改成 await 形式哈；这样 callback 层级浅一点
+
+    // 账号密码登录
     const { afterLogin } = useUserStore()
+    // TODO @xiaohong：userinfo 改成 password
     if (type === 'userinfo') {
       try {
         // 校验表单
         const { valid } = await loginForm.value.validate()
-        if (valid) {
-          toast.loading('登录中...')
-          // 调用登录接口
-          const data = ((await login(loginData.loginForm)) as Recordable)?.data
-          // 登录成功后的回调
-          afterLogin(data)
+        if (!valid) {
+          return
         }
+        toast.loading('登录中...')
+
+        // 调用登录接口
+        const data = ((await login(loginData.loginForm)) as Recordable)?.data
+        // 登录成功后的回调
+        await afterLogin(data)
       } catch (error) {
-        console.log(error)
+        console.error('[handleLogin][执行登录失败]', error)
       } finally {
         toast.close()
       }
       return
     }
-    uni.login({
+
+    // 本机号一键登录
+    await uni.login({
       provider: 'univerify',
       univerifyStyle: {
         fullScreen: true

@@ -59,23 +59,24 @@
     }
   }
 
-  /*
-   *@Description: 获取验证码
-   *@MethodAuthor: xiaohong
-   *@Date: 2024-10-24 15:53:38
-   */
+  /** 获取验证码 */
   async function getCode() {
     try {
       toast.loading('获取验证码......')
+      // TODO @xiaohong：code 是不是没用。可以去掉哈？
       const code = await getCodeApi({
         phoneNo: phoneNo.value
       })
+
+      // 倒计时
       loadTime.value = 60
       codeDisabled.value = true
       showKeyboard.value = true
       timer.value = setInterval(getTime, 1000)
       toast.loading({ msg: '验证码已发送......', duration: 2000 })
-    } catch (error) {}
+    } catch (error) {
+      console.error('[getCode][获取验证码异常]', error)
+    }
   }
 
   /** 初始化 */

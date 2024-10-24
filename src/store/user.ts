@@ -59,16 +59,14 @@ export const useUserStore = defineStore(
       userInfo.value = initState
     }
 
-    /*
-     *@Description: 登录后的回调
-     *@MethodAuthor: xiaohong
-     *@Date: 2024-10-24 13:18:58
-     */
+    /** 登录后的回调 */
     const afterLogin = async (params: Recordable) => {
-      // 设置token
+      // 设置 token
       setToken(params)
       // 获取用户信息，保存到 store
       await setUserInfoAction()
+
+      // 跳转为登录前的页面（redirect）
       const fullPath = currRoute()
       uni.redirectTo({
         url: fullPath.query.redirect || '/pages/work/index'

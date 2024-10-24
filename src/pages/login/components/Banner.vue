@@ -63,10 +63,9 @@
   async function getTenantList() {
     try {
       loading.value = true
-      const res = (await getTenants()) as []
-      tenantList.value = res
+      tenantList.value = (await getTenants()) as []
     } catch (error) {
-      console.log(error)
+      console.error('[getTenantList][加载租户异常]', error)
     } finally {
       loading.value = false
     }
