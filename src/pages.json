@@ -105,6 +105,13 @@
       "style": {
         "navigationBarTitleText": "我的"
       }
+    },
+    {
+      "path": "pages/colab/detail/index",
+      "type": "page",
+      "style": {
+        "navigationBarTitleText": "审批详情"
+      }
     }
   ],
   "subPackages": []

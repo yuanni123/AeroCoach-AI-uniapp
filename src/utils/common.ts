@@ -12,7 +12,7 @@ export function showConfirm(content: string) {
       confirmText: '确定',
       success: function (res) {
         resolve(res)
-      },
+      }
     })
   })
 }
@@ -25,6 +25,6 @@ export function showConfirm(content: string) {
 export function toast(content: string) {
   uni.showToast({
     title: content,
-    icon: 'none',
+    icon: 'none'
   })
 }

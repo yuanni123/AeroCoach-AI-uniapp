@@ -6,7 +6,7 @@ export default defineUniPages({
     navigationBarTitleText: 'unibest',
     navigationBarBackgroundColor: '#f8f8f8',
     navigationBarTextStyle: 'black',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFFFFF'
   },
   easycom: {
     autoscan: true,
@@ -14,8 +14,8 @@ export default defineUniPages({
       // '^fg-(.*)': '@/components/fg-$1.vue',
       '^wd-(.*)': 'wot-design-uni/components/wd-$1/wd-$1.vue',
       '^(?!z-paging-refresh|z-paging-load-more)z-paging(.*)':
-        'z-paging/components/z-paging$1/z-paging$1.vue',
-    },
+        'z-paging/components/z-paging$1/z-paging$1.vue'
+    }
   },
   tabBar: {
     custom: true,
@@ -33,32 +33,32 @@ export default defineUniPages({
         pagePath: 'pages/message/index',
         text: '消息',
         icon: 'i-ic-outline-message',
-        iconType: 'unocss',
+        iconType: 'unocss'
       },
       {
         pagePath: 'pages/colab/index',
         text: '协作',
         icon: 'i-ic-outline-handshake',
-        iconType: 'unocss',
+        iconType: 'unocss'
       },
       {
         pagePath: 'pages/work/index',
         text: '工作台',
         icon: 'i-ic-baseline-apps',
-        iconType: 'unocss',
+        iconType: 'unocss'
       },
       {
         pagePath: 'pages/contacts/index',
         text: '通讯录',
         icon: 'i-ic-baseline-contact-page',
-        iconType: 'unocss',
+        iconType: 'unocss'
       },
       {
         pagePath: 'pages/my/index',
         text: '我的',
         icon: 'i-ic-baseline-person',
-        iconType: 'unocss',
-      },
-    ],
-  },
+        iconType: 'unocss'
+      }
+    ]
+  }
 })

@@ -50,12 +50,19 @@
 
   const tab = ref(1) // tabs的索引
   const agree = ref(false) // 是否同意协议
+  const agreeChange = async (data) => {
+    agree.value = data.agree
+  }
 
   onLoad(() => {
-    //
+    uni.$on('agree-change', agreeChange)
   })
 
   onMounted(() => {})
+
+  onUnload(() => {
+    uni.$off('agree-change')
+  })
 </script>
 
 <style lang="scss" scoped>

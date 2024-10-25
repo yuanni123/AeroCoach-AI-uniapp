@@ -9,7 +9,8 @@ interface NavigateToOptions {
        "/pages/contacts/index" |
        "/pages/login/index" |
        "/pages/message/index" |
-       "/pages/my/index";
+       "/pages/my/index" |
+       "/pages/colab/detail/index";
 }
 interface RedirectToOptions extends NavigateToOptions {}
 
