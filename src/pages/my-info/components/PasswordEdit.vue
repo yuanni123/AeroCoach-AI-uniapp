@@ -59,6 +59,7 @@
 
 <template>
   <wd-popup
+    customStyle="border-radius: 26rpx 26rpx 0 0;"
     :model-value="props.modelValue"
     position="bottom"
     @close="handleClose"
@@ -89,8 +90,9 @@
         />
       </wd-form>
       <view class="password-edit-buttons">
-        <wd-button type="info" @click="handleClose">取消</wd-button>
-        <wd-button type="primary" @click="handleConfirm">确认</wd-button>
+        <wd-button size="large" type="primary" block @click="handleConfirm"
+          >确认</wd-button
+        >
       </view>
     </view>
   </wd-popup>
@@ -98,7 +100,7 @@
 
 <style scoped lang="scss">
   .password-edit-container {
-    width: 600rpx;
+    width: 100%;
     padding: 30rpx;
     background-color: #fff;
     border-radius: 16rpx;
@@ -108,12 +110,9 @@
     margin-bottom: 30rpx;
     font-size: 36rpx;
     font-weight: bold;
-    text-align: center;
   }
 
   .password-edit-buttons {
-    display: flex;
-    justify-content: space-between;
     margin-top: 40rpx;
   }
 </style>
