@@ -2,7 +2,7 @@ module.exports = {
   env: {
     browser: true,
     es2021: true,
-    node: true,
+    node: true
   },
   extends: [
     'eslint:recommended',
@@ -15,23 +15,23 @@ module.exports = {
     // 1. 接入 prettier 的规则
     'prettier',
     'plugin:prettier/recommended',
-    './.eslintrc-auto-import.json',
+    './.eslintrc-auto-import.json'
   ],
   overrides: [
     {
       env: {
-        node: true,
+        node: true
       },
       files: ['.eslintrc.{js,cjs}'],
       parserOptions: {
-        sourceType: 'script',
-      },
-    },
+        sourceType: 'script'
+      }
+    }
   ],
   parserOptions: {
     ecmaVersion: 'latest',
     parser: '@typescript-eslint/parser',
-    sourceType: 'module',
+    sourceType: 'module'
   },
   plugins: [
     '@typescript-eslint',
@@ -39,18 +39,18 @@ module.exports = {
     // 2. 加入 prettier 的 eslint 插件
     'prettier',
     // eslint-import-resolver-typescript 插件，@see https://www.npmjs.com/package/eslint-import-resolver-typescript
-    'import',
+    'import'
   ],
   rules: {
     // 3. 注意要加上这一句，开启 prettier 自动修复的功能
-    'prettier/prettier': 'error',
+    // 'prettier/prettier': 'error',
     // turn on errors for missing imports
     'import/no-unresolved': 'off',
     // 对后缀的检测，否则 import 一个ts文件也会报错，需要手动添加'.ts', 增加了下面的配置后就不用了
     'import/extensions': [
       'error',
       'ignorePackages',
-      { js: 'never', jsx: 'never', ts: 'never', tsx: 'never' },
+      { js: 'never', jsx: 'never', ts: 'never', tsx: 'never' }
     ],
     // 只允许1个默认导出，关闭，否则不能随意export xxx
     'import/prefer-default-export': ['off'],
@@ -69,19 +69,22 @@ module.exports = {
     'no-undef': 'off',
     'no-unused-vars': 'off',
     'no-param-reassign': 'off',
+    // 禁止不必要的转义字符
+    'no-useless-escape': 'off',
     '@typescript-eslint/no-unused-vars': 'off',
     // 避免 `eslint` 对于 `typescript` 函数重载的误报
     'no-redeclare': 'off',
     '@typescript-eslint/no-redeclare': 'error',
+    'prettier/prettier': 'off' // Andy：默认关闭 prettier 的 ESLint 校验，因为我们使用的是 IDE 的 Prettier 插件
   },
   // eslint-import-resolver-typescript 插件，@see https://www.npmjs.com/package/eslint-import-resolver-typescript
   settings: {
     'import/parsers': {
-      '@typescript-eslint/parser': ['.ts', '.tsx'],
+      '@typescript-eslint/parser': ['.ts', '.tsx']
     },
     'import/resolver': {
-      typescript: {},
-    },
+      typescript: {}
+    }
   },
   globals: {
     $t: true,
@@ -93,6 +96,6 @@ module.exports = {
     UniHelper: true,
     Page: true,
     App: true,
-    NodeJS: true,
-  },
+    NodeJS: true
+  }
 }

@@ -5,18 +5,19 @@
 
 interface NavigateToOptions {
   url: "/pages/work/index" |
-       "/pages/task/index" |
-       "/pages/colab/index" |
-       "/pages/contacts/index" |
-       "/pages/login/forget" |
-       "/pages/login/index" |
-       "/pages/login/phoneIndex" |
-       "/pages/login/registerCode" |
-       "/pages/message/index" |
-       "/pages/my/index" |
-       "/pages/my-info/index" |
-       "/pages/person-center/index" |
-       "/pages/role/index";
+    "/pages/task/index" |
+    "/pages/colab/index" |
+    "/pages/contacts/index" |
+    "/pages/login/forget" |
+    "/pages/login/index" |
+    "/pages/login/phoneIndex" |
+    "/pages/login/registerCode" |
+    "/pages/message/index" |
+    "/pages/my/index" |
+    "/pages/my-info/index" |
+    "/pages/person-center/index" |
+    "/pages/role/index" |
+    "/pages/colab/detail/index";
 }
 interface RedirectToOptions extends NavigateToOptions {}
 
