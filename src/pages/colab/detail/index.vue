@@ -267,7 +267,7 @@
         name: '结束',
         assigneeUser: {
           nickname: '系统',
-          avatar: '/static/images/robot-head-avatar.jpg'
+          avatar: '/static/images/robot-head-avatar.jpg' // TODO @gitlh：这个是不是可以弄成 svg。图片有点大
         },
         status: state.processInstanceInfo.status === 2 ? 2 : 0,
         createTime: state.processInstanceInfo.endTime,
