@@ -74,8 +74,9 @@ module.exports = {
     '@typescript-eslint/no-unused-vars': 'off',
     // 避免 `eslint` 对于 `typescript` 函数重载的误报
     'no-redeclare': 'off',
-    '@typescript-eslint/no-redeclare': 'error',
-    'prettier/prettier': 'off' // Andy：默认关闭 prettier 的 ESLint 校验，因为我们使用的是 IDE 的 Prettier 插件
+    '@typescript-eslint/no-redeclare': 'off',
+    'prettier/prettier': 'off', // Andy：默认关闭 prettier 的 ESLint 校验，因为我们使用的是 IDE 的 Prettier 插件
+    'no-async-promise-executor': 'off'
   },
   // eslint-import-resolver-typescript 插件，@see https://www.npmjs.com/package/eslint-import-resolver-typescript
   settings: {

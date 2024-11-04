@@ -123,3 +123,12 @@ export const isImgPath = (path: string): boolean => {
 export const isEmptyVal = (val: any): boolean => {
   return val === '' || val === null || val === undefined
 }
+
+export function isWxBrowser() {
+  const ua = navigator.userAgent.toLowerCase()
+  if (ua.match(/MicroMessenger/i).includes('micromessenger')) {
+    return true
+  } else {
+    return false
+  }
+}
