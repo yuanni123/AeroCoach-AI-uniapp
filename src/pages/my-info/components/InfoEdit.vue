@@ -1,22 +1,18 @@
 <script setup lang="ts">
   import { useToast } from 'wot-design-uni'
-
   const { success: showSuccess, error: showError } = useToast()
 
+  const emit = defineEmits(['update:modelValue', 'confirm'])
   const props = defineProps<{
     modelValue: boolean
     userInfo: object
   }>()
-  const emit = defineEmits(['update:modelValue', 'confirm'])
-
   const form = reactive({
     nickname: '',
     email: '',
     sex: ''
   })
-
   const formRef = ref()
-
   const rules = {
     nickname: [{ required: true, message: '请输入用户名' }],
     email: [
@@ -28,11 +24,6 @@
     ]
   }
 
-  const resetForm = () => {
-    form.nickname = ''
-    form.email = ''
-    form.sex = ''
-  }
   watch(
     () => props.modelValue,
     () => {
@@ -44,6 +35,12 @@
       form.sex = props.userInfo.sex
     }
   )
+
+  const resetForm = () => {
+    form.nickname = ''
+    form.email = ''
+    form.sex = ''
+  }
 
   const handleClose = () => {
     emit('update:modelValue', false)
@@ -58,6 +55,7 @@
       }
       // 这里可以添加修改密码的逻辑
       emit('confirm', form)
+      // TODO @芋艿：接口待接入
       handleClose()
     })
   }

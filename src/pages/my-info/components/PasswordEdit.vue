@@ -46,6 +46,7 @@
     formRef.value.validate().then(({ valid, errors }) => {
       // TODO @dengbo：建议 if (!valid) showError({ msg: '请检查输入是否正确' })，return；这样的话，整个逻辑会看起来更干净。
       if (valid) {
+        // TODO @芋艿：接口待接入
         // 这里可以添加修改密码的逻辑
         emit('confirm', form)
         showSuccess({ msg: '密码修改成功' })
@@ -58,6 +59,7 @@
 </script>
 
 <template>
+  <!-- TODO @芋艿：后续抽一个通用的圆角 css -->
   <wd-popup
     customStyle="border-radius: 26rpx 26rpx 0 0;"
     :model-value="props.modelValue"
@@ -90,9 +92,9 @@
         />
       </wd-form>
       <view class="password-edit-buttons">
-        <wd-button size="large" type="primary" block @click="handleConfirm"
-          >确认</wd-button
-        >
+        <wd-button size="large" type="primary" block @click="handleConfirm">
+          确认
+        </wd-button>
       </view>
     </view>
   </wd-popup>

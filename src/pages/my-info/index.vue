@@ -45,6 +45,7 @@
             >修改信息<wd-icon name="arrow-right"></wd-icon
           ></view>
         </view>
+        <!-- TODO @dengbo：是不是 wd-input 换成 wd-cell 比较合理 -->
         <wd-input
           label="用户名"
           label-width="180rpx"
@@ -69,6 +70,7 @@
             }
           ]"
         />
+        <!-- TODO @芋艿：后续走字典 -->
         <wd-cell title="性别" title-width="180rpx">
           <view class="gender-selection">
             {{ formData.sex == 1 ? '男' : '女' }}
@@ -139,12 +141,13 @@
         </wd-cell>
       </wd-cell-group>
 
+      <!-- 修改个人信息的组件 -->
       <InfoEdit
         :user-info="formData"
         v-model="showInfoEdit"
         @confirm="handleInfoEditConfirm"
       />
-      <!-- 添加 PasswordEdit 组件 -->
+      <!-- 修改密码的组件 -->
       <PasswordEdit
         v-model="showPasswordEdit"
         @confirm="handlePasswordEditConfirm"
