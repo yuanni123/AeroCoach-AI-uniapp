@@ -10,6 +10,7 @@ import AuthUtil from '@/service/member/auth'
 
 let configSuccess = false
 
+// TODO @xiaohong：要不 ts 化？
 export default {
   // 判断是否在微信中
   isWechat() {

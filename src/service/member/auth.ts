@@ -1,5 +1,6 @@
 import { http } from '@/utils/http'
 
+// TODO @芋艿：url 的风格
 const AuthUtil = {
   // 使用手机 + 密码登录
   login: (data) => {

@@ -1,5 +1,6 @@
 import { http } from '@/utils/http'
 
+// TODO @芋艿：url 的风格
 const UserApi = {
   // 获得基本信息
   getUserInfo: () => {
