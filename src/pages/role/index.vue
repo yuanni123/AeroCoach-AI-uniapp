@@ -1,22 +1,26 @@
 <template>
   <view class="container">
-    <wd-search
-      v-model="query.name"
-      @focus="focus"
-      @search="search"
-      @clear="clear"
-      maxlength="20"
-    >
-      <template #suffix>
-        <view class="filter-box" @click="showfilter">
-          <wd-icon
-            name="filter"
-            size="22px"
-            custom-style="filter-custom-style"
-          ></wd-icon>
-        </view>
-      </template>
-    </wd-search>
+    <wd-sticky>
+      <wd-search
+        v-model="query.name"
+        @focus="focus"
+        @search="search"
+        @clear="clear"
+        maxlength="20"
+        custom-class="search-custom-class"
+      >
+        <template #suffix>
+          <view class="filter-box" @click="showfilter">
+            <wd-icon
+              name="filter"
+              size="22px"
+              custom-style="filter-custom-style"
+            ></wd-icon>
+          </view>
+        </template>
+      </wd-search>
+    </wd-sticky>
+
     <!--  列表容器  -->
     <view class="content">
       <wd-row v-for="(item, index) in list" :key="index">
@@ -188,5 +192,10 @@
     height: 44px;
     padding: 0 20px;
     background-color: #fff;
+  }
+</style>
+<style lang="scss">
+  .filter-custom-style{
+    width: 300px;
   }
 </style>
