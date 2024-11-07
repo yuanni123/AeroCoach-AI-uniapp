@@ -36,12 +36,21 @@
     <wd-form ref="form" :model="formData" class="info-form" errorType="toast">
       <!-- 可编辑信息部分 -->
       <wd-cell-group border class="form-group editable-group">
-        <view class="section-title">个人信息</view>
+        <view
+          class="flex justify-between items-center"
+          style="border-bottom: 2rpx solid #eaeaea"
+        >
+          <view class="section-title">个人信息</view>
+          <view @click="editInfo" class="section-des"
+            >修改信息<wd-icon name="arrow-right"></wd-icon
+          ></view>
+        </view>
+        <!-- TODO @dengbo：是不是 wd-input 换成 wd-cell 比较合理 -->
         <wd-input
           label="用户名"
           label-width="180rpx"
           prop="nickname"
-          clearable
+          disabled
           v-model="formData.nickname"
           placeholder="请输入用户名"
           :rules="[{ required: true, message: '请输入用户名' }]"
@@ -50,7 +59,7 @@
           label="邮箱"
           label-width="180rpx"
           prop="email"
-          clearable
+          disabled
           v-model="formData.email"
           placeholder="请输入邮箱"
           :rules="[
@@ -61,12 +70,10 @@
             }
           ]"
         />
+        <!-- TODO @芋艿：后续走字典 -->
         <wd-cell title="性别" title-width="180rpx">
           <view class="gender-selection">
-            <wd-radio-group v-model="formData.sex" inline shape="dot">
-              <wd-radio :value="1">男</wd-radio>
-              <wd-radio :value="2">女</wd-radio>
-            </wd-radio-group>
+            {{ formData.sex == 1 ? '男' : '女' }}
           </view>
         </wd-cell>
       </wd-cell-group>
@@ -134,13 +141,13 @@
         </wd-cell>
       </wd-cell-group>
 
-      <view class="submit-button">
-        <wd-button type="primary" size="large" block @click="handleSubmit">
-          保存
-        </wd-button>
-      </view>
-
-      <!-- 添加 PasswordEdit 组件 -->
+      <!-- 修改个人信息的组件 -->
+      <InfoEdit
+        :user-info="formData"
+        v-model="showInfoEdit"
+        @confirm="handleInfoEditConfirm"
+      />
+      <!-- 修改密码的组件 -->
       <PasswordEdit
         v-model="showPasswordEdit"
         @confirm="handlePasswordEditConfirm"
@@ -150,18 +157,14 @@
 </template>
 
 <script lang="ts" setup>
-  import { useUserStore } from '@/store'
-  import { useMessage, useToast } from 'wot-design-uni'
+  import { useToast } from 'wot-design-uni'
   import PasswordEdit from './components/PasswordEdit.vue'
+  import InfoEdit from './components/InfoEdit.vue'
   import {
     getUserProfile,
     updateUserProfile,
     updateUserProfilePassword
   } from '@/service/my-info/MyInfoAPI'
-
-  // TODO @dengbo：这几个用不到的变量，可以去掉哈
-  const message = useMessage()
-  const userStore = useUserStore()
 
   const src = ref<string>('')
   const imgSrc = ref<string>('')
@@ -185,6 +188,7 @@
   const { success: showSuccess } = useToast()
   const form = ref()
 
+  const showInfoEdit = ref(false)
   const showPasswordEdit = ref(false)
 
   // 添加微信信息
@@ -196,24 +200,20 @@
   // 添加微信绑定状态
   const isWechatBound = ref(true)
 
-  function handleSubmit() {
-    form.value
-      .validate()
-      .then(async ({ valid, errors }) => {
-        if (valid) {
-          // 这里可以添加保存用户信息的逻辑
-          const result = await updateUserProfile(formData)
-          if (!result) {
-            return
-          }
-          showSuccess({
-            msg: '修改成功'
-          })
-        }
-      })
-      .catch((error) => {
-        console.log(error, 'error')
-      })
+  function editInfo() {
+    showInfoEdit.value = true
+  }
+
+  async function handleInfoEditConfirm(formData: any) {
+    // 这里可以添加修改密码的逻辑
+    const result = await updateUserProfile(formData)
+    if (!result) {
+      return
+    }
+    showSuccess({
+      msg: '修改成功'
+    })
+    initInfo()
   }
 
   function changePassword() {
@@ -258,9 +258,8 @@
 
   const user = ref<any>({})
 
-  onLoad(async (_option) => {
+  async function initInfo() {
     const res = await getUserProfile()
-    console.log(res)
     if (!res) {
       return
     }
@@ -290,6 +289,10 @@
     // } else {
     //   isWechatBound.value = false
     // }
+  }
+
+  onLoad(async (_option) => {
+    initInfo()
   })
 
   // 添加这两个新函数
@@ -352,6 +355,9 @@
 </script>
 
 <style lang="scss" scoped>
+  :deep(.uni-input-input:disabled) {
+    color: var(--wot-cell-value-color, rgba(0, 0, 0, 0.85)) !important;
+  }
   .my-info-container {
     min-height: 100vh;
     padding: 30rpx;
@@ -413,7 +419,11 @@
     font-weight: 600;
     color: #333;
     background-color: #fff;
-    border-bottom: 2rpx solid #eaeaea;
+  }
+  .section-des {
+    margin-right: 20rpx;
+    font-size: 28rpx;
+    color: red;
   }
 
   .editable-group {

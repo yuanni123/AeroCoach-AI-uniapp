@@ -5,12 +5,18 @@ import { getEvnBaseUrl } from '@/utils'
 import { getAccessToken, getTenantId } from '@/utils/auth'
 const tenantEnable = import.meta.env.VITE_APP_TENANT_ENABLE
 
-const whiteList: string[] = ['/login', '/refresh-token', '/system/tenant/get-id-by-name']
+const whiteList: string[] = [
+  '/login',
+  '/refresh-token',
+  '/system/tenant/get-id-by-name'
+]
 
 export type CustomRequestOptions = UniApp.RequestOptions & {
   query?: Record<string, any>
+  params?: Record<string, any>
   /** 出错时是否隐藏错误提示 */
   hideErrorToast?: boolean
+  custom?: Recordable
 } & IUniUploadFileOptions // 添加uni.uploadFile参数类型
 
 // 请求基准地址
@@ -50,7 +56,7 @@ const httpInterceptor = {
     // 2. （可选）添加小程序端请求头标识
     options.header = {
       platform, // 可选，与 uniapp 定义的平台一致，告诉后台来源
-      ...options.header,
+      ...options.header
     }
     // 3. 添加 token 请求头标识
     // const userStore = useUserStore()
@@ -60,7 +66,9 @@ const httpInterceptor = {
     // }
 
     let isToken = (options!.header || {}).isToken === false
-    isToken = whiteList.some((allowUrl) => options!.url.indexOf(allowUrl) !== -1)
+    isToken = whiteList.some(
+      (allowUrl) => options!.url.indexOf(allowUrl) !== -1
+    )
 
     if (!isToken && getAccessToken()) {
       // 能够获取的到accessToken并且不是白名单
@@ -72,7 +80,7 @@ const httpInterceptor = {
       const tenantId = getTenantId()
       if (tenantId) options.header['tenant-id'] = tenantId
     }
-  },
+  }
 }
 
 export const requestInterceptor = {
@@ -81,5 +89,5 @@ export const requestInterceptor = {
     uni.addInterceptor('request', httpInterceptor)
     // 拦截 uploadFile 文件上传
     uni.addInterceptor('uploadFile', httpInterceptor)
-  },
+  }
 }
