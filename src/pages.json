@@ -152,7 +152,15 @@
       }
     },
     {
+      "path": "pages/role/edit",
+      "type": "page"
+    },
+    {
       "path": "pages/role/index",
+      "type": "page"
+    },
+    {
+      "path": "pages/role/show",
       "type": "page"
     },
     {
