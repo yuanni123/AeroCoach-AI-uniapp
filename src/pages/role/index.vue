@@ -1,44 +1,46 @@
 <template>
-  <view class='container'>
+  <view class="container">
+    <!-- 搜索工作栏 -->
     <wd-sticky>
       <wd-search
-        v-model='queryParams.name'
-        @focus='focus'
-        @search='search'
-        @clear='clear'
-        maxlength='20'
-        class='!w-[100vw]'
+        v-model="queryParams.name"
+        @focus="focus"
+        @search="search"
+        @clear="clear"
+        maxlength="20"
+        class="!w-[100vw]"
       >
         <template #suffix>
-          <view class='filter-box' @click='showFilter'>
+          <view class="filter-box" @click="showFilter">
             <wd-icon
-              name='filter'
-              size='22px'
-              custom-style='filter-custom-style'
+              name="filter"
+              size="22px"
+              custom-style="filter-custom-style"
             ></wd-icon>
           </view>
         </template>
       </wd-search>
     </wd-sticky>
 
-    <!--  列表容器  -->
-    <view class='content'>
-      <wd-row v-for='(item, index) in list' :key='index'>
-        <wd-col :span='24'>
-          <view class='item-box' @click='showItem(item)'>
-            <view class='list-item-content-title'>
+    <!-- 列表 -->
+    <view class="content">
+      <wd-row v-for="(item, index) in list" :key="index">
+        <wd-col :span="24">
+          <view class="item-box" @click="showItem(item)">
+            <view class="list-item-content-title">
               {{ item.name }}/{{ item.code }}
             </view>
-            <wd-gap bg-color='#FFFFFF'></wd-gap>
+            <wd-gap bg-color="#FFFFFF"></wd-gap>
             <wd-row>
-              <wd-col :span='8'>
-                <view class='tag-container'>
-                  <wd-tag type='primary' plain>{{ item.type }}</wd-tag>
+              <wd-col :span="8">
+                <view class="tag-container">
+                  <wd-tag type="primary" plain>{{ item.type }}</wd-tag>
                 </view>
               </wd-col>
-              <wd-col :span='12' :offset='4'>
-                <view style='width: 100%'>{{ item.createTime }}</view>
-                <view style='width: 100%;margin-top: 20px'>
+              <wd-col :span="12" :offset="4">
+                <!-- TODO @yan：style 部分，需要改成 unocss -->
+                <view style="width: 100%">{{ item.createTime }}</view>
+                <view style="width: 100%; margin-top: 20px">
                   {{ item.remark }}
                 </view>
               </wd-col>
@@ -48,63 +50,68 @@
       </wd-row>
     </view>
   </view>
-  <!--  popup弹窗  -->
+
+  <!-- popup 弹窗 -->
   <!-- page-meta 只能是页面内的第一个节点 -->
-  <page-meta
-    :page-style="`overflow:${show ? 'hidden' : 'visible'};`"
-  ></page-meta>
+  <page-meta :page-style="`overflow:${show ? 'hidden' : 'visible'};`" />
 
+  <!-- 搜索弹窗 -->
   <wd-popup
-    v-model='show'
+    v-model="show"
     lock-scroll
-    position='right'
-    :safe-area-inset-bottom='true'
-    custom-style='width: 70%;border-radius: 20px 0 0 20px;margin-top: 11%;'
-    @close='closeFilter'
+    position="right"
+    :safe-area-inset-bottom="true"
+    custom-style="width: 70%;border-radius: 20px 0 0 20px;margin-top: 11%;"
+    @close="closeFilter"
   >
-    <wd-row gutter='20'>
-      <wd-gap bg-color='#FFFFFF'></wd-gap>
-      <wd-col :span='24'>
-        <wd-text text='角色标识' bold size='19px' color='#333333'></wd-text>
-        <wd-gap bg-color='#FFFFFF'></wd-gap>
+    <wd-row gutter="20">
+      <wd-gap bg-color="#FFFFFF"></wd-gap>
+      <wd-col :span="24">
+        <wd-text text="角色标识" bold size="19px" color="#333333"></wd-text>
+        <wd-gap bg-color="#FFFFFF"></wd-gap>
       </wd-col>
 
-      <wd-col :span='24'>
-        <wd-input v-model='queryParams.code' clearable placeholder='请输入角色标识' />
-        <wd-gap bg-color='#FFFFFF' height='160rpx'></wd-gap>
+      <wd-col :span="24">
+        <wd-input
+          v-model="queryParams.code"
+          clearable
+          placeholder="请输入角色标识"
+        />
+        <wd-gap bg-color="#FFFFFF" height="160rpx"></wd-gap>
       </wd-col>
-      <wd-col :span='24'>
-        <wd-text text='角色类型' bold size='19px' color='#333333'></wd-text>
-        <wd-gap bg-color='#FFFFFF'></wd-gap>
+      <wd-col :span="24">
+        <wd-text text="角色类型" bold size="19px" color="#333333"></wd-text>
+        <wd-gap bg-color="#FFFFFF"></wd-gap>
       </wd-col>
-
-      <wd-col :span='24'>
-        <wd-radio-group v-model='queryParams.type' shape='button'>
-          <wd-radio :value='1'>沃特</wd-radio>
-          <wd-radio :value='2'>商家后台</wd-radio>
+      <wd-col :span="24">
+        <wd-radio-group v-model="queryParams.type" shape="button">
+          <wd-radio :value="1">沃特</wd-radio>
+          <wd-radio :value="2">商家后台</wd-radio>
         </wd-radio-group>
-        <wd-gap bg-color='#FFFFFF' height='160rpx'></wd-gap>
+        <wd-gap bg-color="#FFFFFF" height="160rpx"></wd-gap>
       </wd-col>
-
-      <wd-col :span='24'>
-        <wd-text text='创建时间' bold size='19px' color='#333333'></wd-text>
-        <wd-gap bg-color='#FFFFFF'></wd-gap>
+      <wd-col :span="24">
+        <wd-text text="创建时间" bold size="19px" color="#333333"></wd-text>
+        <wd-gap bg-color="#FFFFFF"></wd-gap>
       </wd-col>
-      <wd-col :span='24'>
-        <wd-datetime-picker v-model='queryParams.createTime' />
-        <wd-gap bg-color='#FFFFFF' height='160rpx'></wd-gap>
+      <wd-col :span="24">
+        <wd-datetime-picker v-model="queryParams.createTime" />
+        <wd-gap bg-color="#FFFFFF" height="160rpx"></wd-gap>
       </wd-col>
     </wd-row>
   </wd-popup>
-  <wd-fab :draggable='true'>
-    <wd-button type='primary' round size='small' @click='goEdit'>
+
+  <!-- 新增弹窗 -->
+  <wd-fab>
+    <wd-button type="primary" round size="small" @click="goEdit">
       新增
     </wd-button>
   </wd-fab>
 </template>
 
-<script lang='ts' setup>
-  import { getList, deleteRole } from '@/service/role/RoleApi'
+<script lang="ts" setup>
+  // TODO @芋艿：一些注释的补全
+  import { getList } from '@/service/role/RoleApi'
   import { onLoad } from '@dcloudio/uni-app'
 
   // 搜索参数
@@ -128,8 +135,8 @@
   const blur = () => {
     console.log('blur')
   }
-  // 搜索
 
+  // 搜索
   const search = async () => {
     queryParams.value.pageNo = 1
     await getList(queryParams.value).then((res) => {
@@ -163,7 +170,7 @@
     })
   }
 
-  //在列表中查找id数据进行删除
+  // 在列表中查找id数据进行删除
   const deleteItem = (id) => {
     list.value = list.value.filter((item) => item.id !== id)
   }
@@ -186,21 +193,21 @@
   })
 </script>
 
-<style lang='scss' scoped>
+<style lang="scss" scoped>
   .container {
     display: flex;
     flex-direction: column;
     height: 100vh; /* 使容器高度占满整个屏幕 */
 
     .content {
-      padding: 10px;
       min-height: 150px;
+      padding: 10px;
 
       .item-box {
         padding: 10px;
         margin-bottom: 5px;
-        border: 1px solid #e8e8e8;
         background-color: #ffffff;
+        border: 1px solid #e8e8e8;
 
         .list-item-content-title {
           font-size: 16px;
@@ -225,7 +232,7 @@
     background-color: #fff;
   }
 </style>
-<style lang='scss'>
+<style lang="scss">
   .filter-custom-style {
     width: 300px;
   }
