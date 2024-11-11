@@ -8,7 +8,6 @@
       placeholder="请输入用户名"
       prefixIcon="user"
     />
-
     <wd-input
       v-model="loginData.loginForm.password"
       prop="password"
@@ -24,7 +23,7 @@
         prop="rememberMe"
         shape="square"
       >
-        记住
+        记住我
       </wd-checkbox>
       <navigator url="forget" class="text-[var(--wot-color-primary)]">
         忘记密码
@@ -40,7 +39,7 @@
       <text>登录</text>
     </wd-button>
 
-    <!-- 除H5本机号一键登录 -->
+    <!-- 除 H5 本机号一键登录 -->
     <!-- #ifndef H5 -->
     <wd-button
       :block="true"
@@ -60,6 +59,7 @@
 </template>
 
 <script setup lang="ts">
+  // TODO @小红：如果未登录的用户，自动跳转到登录页
   import { useToast } from 'wot-design-uni'
   import { login } from '@/service/login/LoginAPI'
   import { useUserStore } from '@/store'
@@ -67,7 +67,7 @@
   const props = defineProps({
     tenantId: {
       // 租户 ID
-      type: String
+      type: Number
     },
     agree: {
       // 同意登录协议
@@ -117,7 +117,7 @@
         toast.loading('登录中...')
 
         // 调用登录接口
-        const data = ((await login(loginData.loginForm)) as Recordable)?.data
+        const data = (await login(loginData.loginForm)) as Recordable
         // 登录成功后的回调
         await afterLogin(data)
       } catch (error) {

@@ -1,7 +1,7 @@
 import { http, httpGet, httpPost } from '@/utils/http'
 
-// TODO @xiaohong：可以用 mockjs 哈。项目已经使用了
 /** 获取租户列表 */
+// TODO @xiaohong：字段调整下。返回 id = 租户 id（number 类型）；name = 租户名字
 export const getTenants = () => {
   return new Promise((resolve) => {
     setTimeout(() => {
@@ -27,7 +27,7 @@ export const getCode = (data: Recordable) => {
   })
 }
 
-/**  账号 + 密码登录 */
+/** 账号 + 密码登录 */
 export const login = (data: object) => {
   return http({
     url: '/system/auth/login',

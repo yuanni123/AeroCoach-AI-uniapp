@@ -23,13 +23,14 @@ export const useUserStore = defineStore(
 
     const userInfo = ref<UserInfoVO>({ ...initState })
 
-    // actions methods
+    /** 获取用户信息 */
     const setUserInfoAction = async () => {
-      // 获取不到accessToken，直接返回
+      // 获取不到 accessToken，直接返回
       if (!getAccessToken()) {
         resetState()
         return
       }
+      // 获取用户信息
       const data = await getInfo()
       userInfo.value = {
         ...data,
@@ -38,23 +39,26 @@ export const useUserStore = defineStore(
     }
 
     // 设置用户头像
+    // TODO @芋艿：是不是不用了
     const setUserAvatarAction = async (avatar: string) => {
       userInfo.value.user.avatar = avatar
     }
 
     // 设置用户昵称
+    // TODO @芋艿：是不是不用了
     const setUserNicknameAction = async (nickname: string) => {
       userInfo.value.user.nickname = nickname
     }
 
-    // 退出登录
+    /** 退出登录 */
+    // TODO @芋艿：要改成 logout 方法
     const LogOut = async () => {
       await loginOut()
       removeToken()
       resetState()
     }
 
-    // 重置userInfo
+    /** 重置用户信息 */
     const resetState = () => {
       userInfo.value = initState
     }
@@ -67,6 +71,7 @@ export const useUserStore = defineStore(
       await setUserInfoAction()
 
       // 跳转为登录前的页面（redirect）
+      // TODO @xiaohong：貌似重定向不了
       const fullPath = currRoute()
       uni.redirectTo({
         url: fullPath.query.redirect || '/pages/work/index'

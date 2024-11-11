@@ -20,6 +20,7 @@
       :loading="loading"
       type="radio"
       title="请选择租户"
+      :show-confirm="false"
       @confirm="selectTenant"
     >
       <view
@@ -41,12 +42,13 @@
 
 <script lang="ts" setup>
   import { getTenants } from '@/service/login/LoginAPI'
+  import { setTenantId } from '@/utils/auth'
 
   defineOptions({ name: 'Banner' })
 
   defineProps({
     tenantId: {
-      type: [String, Number]
+      type: [String, Number] // TODO @xiaohong：租户只有 number 类型。
     }
   })
 
@@ -54,6 +56,7 @@
 
   const loading = ref(false) // loading
   const tenantList = ref([]) // 租户列表
+  // TODO @xiaohong：id、name 哈。
   const currentTenant = ref<{ label: string; value: string }>({
     label: '',
     value: ''
@@ -75,10 +78,13 @@
   function selectTenant({ selectedItems }) {
     currentTenant.value = selectedItems
     emits('update:tenantId', selectedItems.value)
+    // 缓存租户编号
+    setTenantId(selectedItems.value)
   }
 
   /** 初始化 */
   onMounted(() => {
+    // TODO xiaohong：首次打开时，需要从 getTenantId 加载租户。如果没有，则默认选择第一个。
     getTenantList()
   })
 </script>

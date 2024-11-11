@@ -51,5 +51,5 @@
 
   const tenantId = ref('') // 当前租户 ID
   const tab = ref(0) // tabs 的索引
-  const agree = ref(false) // 是否同意协议
+  const agree = ref(true) // 是否同意协议
 </script>

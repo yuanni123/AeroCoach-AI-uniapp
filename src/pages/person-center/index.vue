@@ -8,7 +8,7 @@
 }
 </route>
 <template>
-  <!-- TODO @芋艿：跟进 person-center/index.vue，替代 my/index.vue 掉 -->
+  <!-- TODO @芋艿：把 my/index.vue 掉，复制到 pages/my/index.vue 下，然后把相关的登录状态补上 -->
   <view class="main">
     <view class="head-card customer-card">
       <wd-row :gutter="10" style="display: block; height: 50px">
@@ -33,21 +33,14 @@
     <view class="customer-card">
       <wd-row :gutter="0" style="display: block; height: 32px">
         <wd-col class="card-line" :span="3">
-          <img src="/static/icons/member.png" alt="" class="card-icon" />
+          <img src="/static/icons/gift.png" alt="" class="card-icon" />
         </wd-col>
         <wd-col
           class="card-line"
           :span="14"
           style="font-weight: bold; white-space: nowrap"
         >
-          会员
-        </wd-col>
-        <wd-col
-          class="card-line card-line-end"
-          :span="7"
-          style="color: darkgrey; white-space: nowrap"
-        >
-          未开通 >
+          站内信
         </wd-col>
       </wd-row>
     </view>
@@ -62,29 +55,7 @@
           :span="14"
           style="font-weight: bold; white-space: nowrap"
         >
-          权益
-        </wd-col>
-        <wd-col
-          class="card-line card-line-end"
-          :span="7"
-          style="color: darkgrey; white-space: nowrap"
-        >
-          2积分待领取 >
-        </wd-col>
-      </wd-row>
-    </view>
-
-    <view class="customer-card">
-      <wd-row :gutter="0" style="display: block; height: 32px">
-        <wd-col class="card-line" :span="3">
-          <img src="/static/icons/gift.png" alt="" class="card-icon" />
-        </wd-col>
-        <wd-col
-          class="card-line"
-          :span="14"
-          style="font-weight: bold; white-space: nowrap"
-        >
-          我的动态
+          帮助中心
         </wd-col>
         <wd-col
           class="card-line card-line-end"
@@ -104,7 +75,7 @@
           :span="14"
           style="font-weight: bold; white-space: nowrap"
         >
-          钱包(支付宝)
+          联系客服
         </wd-col>
         <wd-col
           class="card-line card-line-end"
@@ -124,7 +95,7 @@
           :span="14"
           style="font-weight: bold; white-space: nowrap"
         >
-          收藏
+          系统设置
         </wd-col>
         <wd-col
           class="card-line card-line-end"
@@ -134,49 +105,6 @@
           >
         </wd-col>
       </wd-row>
-    </view>
-
-    <view class="customer-card">
-      <wd-row :gutter="0" style="display: block; height: 32px">
-        <wd-col class="card-line" :span="3">
-          <img src="/static/icons/gift.png" alt="" class="card-icon" />
-        </wd-col>
-        <wd-col
-          class="card-line"
-          :span="14"
-          style="font-weight: bold; white-space: nowrap"
-        >
-          发现
-        </wd-col>
-        <wd-col
-          class="card-line card-line-end"
-          :span="7"
-          style="color: darkgrey; white-space: nowrap"
-        >
-          >
-        </wd-col>
-      </wd-row>
-      <div class="title-flex"></div>
-      <wd-row :gutter="0" style="display: block; height: 32px">
-        <wd-col class="card-line" :span="3">
-          <img src="/static/icons/gift.png" alt="" class="card-icon" />
-        </wd-col>
-        <wd-col
-          class="card-line"
-          :span="14"
-          style="font-weight: bold; white-space: nowrap"
-        >
-          广场
-        </wd-col>
-        <wd-col
-          class="card-line card-line-end"
-          :span="7"
-          style="color: darkgrey; white-space: nowrap"
-        >
-          >
-        </wd-col>
-      </wd-row>
-      <div class="title-flex"></div>
     </view>
   </view>
 </template>

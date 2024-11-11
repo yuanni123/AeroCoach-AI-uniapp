@@ -32,6 +32,6 @@ export const getTenantId = () => {
   return uni.getStorageSync(TenantIdKey)
 }
 
-export const setTenantId = (username: string) => {
-  uni.setStorageSync(TenantIdKey, username)
+export const setTenantId = (tenantId: number) => {
+  uni.setStorageSync(TenantIdKey, tenantId)
 }
