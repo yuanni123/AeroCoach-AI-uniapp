@@ -1,15 +1,15 @@
 import { http, httpGet, httpPost } from '@/utils/http'
+import Mock from 'mockjs'
 
 /** 获取租户列表 */
-// TODO @xiaohong：字段调整下。返回 id = 租户 id（number 类型）；name = 租户名字
 export const getTenants = () => {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve(
         Array.from({ length: 20 }, (_, index) => {
           return {
-            label: `租户${index}`,
-            value: index + 1
+            name: `租户${index}`,
+            id: index + 1
           }
         })
       )
@@ -17,12 +17,11 @@ export const getTenants = () => {
   })
 }
 
-// TODO @xiaohong：可以用 mockjs 哈。项目已经使用了
 /** 获取验证码 */
 export const getCode = (data: Recordable) => {
   return new Promise((resolve) => {
     setTimeout(() => {
-      resolve(123456)
+      resolve(Mock.mock('@string("number", 6)'))
     }, 2000)
   })
 }

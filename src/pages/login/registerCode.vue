@@ -63,13 +63,12 @@
   async function getCode() {
     try {
       toast.loading('获取验证码......')
-      // TODO @xiaohong：code 是不是没用。可以去掉哈？
-      const code = await getCodeApi({
+      await getCodeApi({
         phoneNo: phoneNo.value
       })
 
       // 倒计时
-      loadTime.value = 60
+      loadTime.value = 5
       codeDisabled.value = true
       showKeyboard.value = true
       timer.value = setInterval(getTime, 1000)

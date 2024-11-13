@@ -34,7 +34,7 @@
       :block="true"
       :round="false"
       custom-class="mt-8"
-      @click="handleLogin('userinfo')"
+      @click="handleLogin('password')"
     >
       <text>登录</text>
     </wd-button>
@@ -106,8 +106,7 @@
 
     // 账号密码登录
     const { afterLogin } = useUserStore()
-    // TODO @xiaohong：userinfo 改成 password
-    if (type === 'userinfo') {
+    if (type === 'password') {
       try {
         // 校验表单
         const { valid } = await loginForm.value.validate()

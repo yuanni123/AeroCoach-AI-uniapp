@@ -17,7 +17,6 @@ export interface RoleVO {
 const useMock = import.meta.env.VITE_USE_MOCK === 'true'
 // 模拟数据类型是数组
 const mockConfig = (type = 'array') => {
-
   if (type === 'array') {
     return {
       'data|10': [
@@ -37,7 +36,7 @@ const mockConfig = (type = 'array') => {
     }
   } else {
     return {
-      'data': {
+      data: {
         id: 1,
         name: '@name',
         code: '@word',
@@ -51,7 +50,6 @@ const mockConfig = (type = 'array') => {
       }
     }
   }
-
 }
 export const getList = (query: object) => {
   if (useMock) {

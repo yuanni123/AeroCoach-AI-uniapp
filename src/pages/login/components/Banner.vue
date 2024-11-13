@@ -13,20 +13,22 @@
 
     <!-- 租户选择 -->
     <wd-select-picker
-      v-model="currentTenant.value"
+      v-model="currentTenant.id"
       :columns="tenantList"
       :use-default-slot="true"
       :filterable="true"
       :loading="loading"
+      :show-confirm="false"
+      value-key="id"
+      label-key="name"
       type="radio"
       title="请选择租户"
-      :show-confirm="false"
       @confirm="selectTenant"
     >
       <view
         class="absolute top-3 right-3 z-1 flex gap-1 text-white text-3 items-center"
       >
-        <view>{{ currentTenant.label || '请选择租户' }}</view>
+        <view>{{ currentTenant.name || '请选择租户' }}</view>
         <view class="i-mdi:settings-outline w-5 h-5" />
       </view>
     </wd-select-picker>
@@ -48,7 +50,7 @@
 
   defineProps({
     tenantId: {
-      type: [String, Number] // TODO @xiaohong：租户只有 number 类型。
+      type: Number
     }
   })
 
@@ -56,10 +58,9 @@
 
   const loading = ref(false) // loading
   const tenantList = ref([]) // 租户列表
-  // TODO @xiaohong：id、name 哈。
-  const currentTenant = ref<{ label: string; value: string }>({
-    label: '',
-    value: ''
+  const currentTenant = ref<{ name: string; id: string }>({
+    name: '',
+    id: ''
   }) // 当前租户
 
   /** 获取租户列表 */
@@ -77,9 +78,9 @@
   /** 选择租户信息 */
   function selectTenant({ selectedItems }) {
     currentTenant.value = selectedItems
-    emits('update:tenantId', selectedItems.value)
+    emits('update:tenantId', selectedItems.id)
     // 缓存租户编号
-    setTenantId(selectedItems.value)
+    setTenantId(selectedItems.id)
   }
 
   /** 初始化 */

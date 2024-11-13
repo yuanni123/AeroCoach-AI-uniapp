@@ -71,9 +71,8 @@ export const useUserStore = defineStore(
       await setUserInfoAction()
 
       // 跳转为登录前的页面（redirect）
-      // TODO @xiaohong：貌似重定向不了
       const fullPath = currRoute()
-      uni.redirectTo({
+      uni.reLaunch({
         url: fullPath.query.redirect || '/pages/work/index'
       })
     }

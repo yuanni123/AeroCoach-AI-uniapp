@@ -43,16 +43,16 @@ export const http = <T>(options: CustomRequestOptions) => {
 
             // 1. 如果获取不到刷新令牌，则只能执行登出操作
             if (!getRefreshToken()) {
-              showConfirm('登录状态已过期，您可以继续留在该页面，或者重新登录?').then(
-                (res: any) => {
-                  if (res.confirm) {
-                    // 清除缓存起来的用户信息
-                    userStore.LogOut().then((res) => {
-                      uni.reLaunch({ url: '/pages/login/index' })
-                    })
-                  }
-                },
-              )
+              showConfirm(
+                '登录状态已过期，您可以继续留在该页面，或者重新登录?'
+              ).then((res: any) => {
+                if (res.confirm) {
+                  // 清除缓存起来的用户信息
+                  userStore.LogOut().then((res) => {
+                    uni.reLaunch({ url: '/pages/login/index' })
+                  })
+                }
+              })
             }
 
             // 2. 刷新accesstoken
@@ -60,16 +60,16 @@ export const http = <T>(options: CustomRequestOptions) => {
               const refreshTokenRes: any = await refreshToken()
               if (refreshTokenRes.data.code !== 0) {
                 // 如果获取不到refresh token，就直接跳转到登录页面
-                showConfirm('登录状态已过期，您可以继续留在该页面，或者重新登录?').then(
-                  (res: any) => {
-                    if (res.confirm) {
-                      // 清除缓存起来的用户信息
-                      userStore.LogOut().then((res) => {
-                        uni.reLaunch({ url: '/pages/login/index' })
-                      })
-                    }
-                  },
-                )
+                showConfirm(
+                  '登录状态已过期，您可以继续留在该页面，或者重新登录?'
+                ).then((res: any) => {
+                  if (res.confirm) {
+                    // 清除缓存起来的用户信息
+                    userStore.LogOut().then((res) => {
+                      uni.reLaunch({ url: '/pages/login/index' })
+                    })
+                  }
+                })
                 const rejMsg = '无效的会话，或者会话已过期，请重新登录。'
                 reject(rejMsg)
               }
@@ -125,10 +125,10 @@ export const http = <T>(options: CustomRequestOptions) => {
       fail(err) {
         uni.showToast({
           icon: 'none',
-          title: '网络错误，换个网络试试',
+          title: '网络错误，换个网络试试'
         })
         reject(err)
-      },
+      }
     })
   })
 }
@@ -143,7 +143,7 @@ export const httpGet = <T>(url: string, query?: Record<string, any>) => {
   return http<T>({
     url,
     query,
-    method: 'GET',
+    method: 'GET'
   })
 }
 
@@ -157,13 +157,13 @@ export const httpGet = <T>(url: string, query?: Record<string, any>) => {
 export const httpPost = <T>(
   url: string,
   data?: Record<string, any>,
-  query?: Record<string, any>,
+  query?: Record<string, any>
 ) => {
   return http<T>({
     url,
     query,
     data,
-    method: 'POST',
+    method: 'POST'
   })
 }
 
@@ -173,9 +173,10 @@ http.post = httpPost
 const refreshToken = async () => {
   return await uni.request({
     method: 'POST',
-    url: baseUrl + '/system/auth/refresh-token?refreshToken=' + getRefreshToken(),
+    url:
+      baseUrl + '/system/auth/refresh-token?refreshToken=' + getRefreshToken(),
     header: {
-      'tenant-id': 1,
-    },
+      'tenant-id': 1
+    }
   })
 }
