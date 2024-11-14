@@ -169,6 +169,13 @@
       "style": {
         "navigationBarTitleText": "审批详情"
       }
+    },
+    {
+      "path": "pages/task/components/ApprovePage",
+      "type": "page",
+      "style": {
+        "navigationBarTitleText": "同意"
+      }
     }
   ],
   "subPackages": []

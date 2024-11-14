@@ -41,19 +41,19 @@
         </view>
       </view>
       <view
-        class="flex justify-between h-14 items-center border-solid border-b-0 border-x-0 border-t-[1px] border-[#E3E2E2]"
+        class="flex justify-between h-12 items-center border-solid border-b-0 border-x-0 border-t-[1px] border-[#E3E2E2]"
       >
         <view
           class="w-1/2 h-14 flex justify-center items-center border-solid border-b-0 border-r-1 border-l-0 border-t-0 border-[#E3E2E2]"
           @click="reject"
         >
-          <text class="text-blue-500 text-lg">拒绝</text>
+          <text class="text-blue-500 text-lg font-semibold">拒绝</text>
         </view>
         <view
           class="w-1/2 h-14 flex justify-center items-center"
-          @click="agree"
+          @click="agree(item)"
         >
-          <text class="text-blue-500 text-lg">同意</text>
+          <text class="text-blue-500 text-lg font-semibold">同意</text>
         </view>
       </view>
     </view>
@@ -70,10 +70,14 @@
       }
     }
   })
+  const agree = async (itemObj: any) => {
+    // 跳转到同意页面
+    uni.navigateTo({
+      url: '/pages/task/components/ApprovePage' + '?id=' + itemObj.id
+    })
+  }
   // todo 拒绝流程功能
   function reject() {}
-  // todo 同意流程功能
-  function agree() {}
 </script>
 
 <style lang="scss" scoped></style>

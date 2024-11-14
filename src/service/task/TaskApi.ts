@@ -17,3 +17,12 @@ export const getProcessInstanceCopyPage = (params: any): Promise<any> => {
 export const getProcessInstanceMyPage = (params: any): Promise<any> => {
   return httpGet<any>('/bpm/process-instance/my-page', params)
 }
+// 审批通过
+export const approveTask = (data: any): Promise<any> => {
+  return httpPost<any>('/bpm/task/approve', data)
+}
+
+// 审批不通过
+export const rejectTask = (data: any): Promise<any> => {
+  return httpPost<any>('/bpm/task/reject', data)
+}
