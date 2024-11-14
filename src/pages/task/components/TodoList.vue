@@ -26,11 +26,10 @@
         <view class="flex justify-between items-center text-sm mb-2">
           <view class="flex items-center">
             <view class="mr-3">
-              <image
-                :src="'/static/images/avatar1.jpg'"
-                class="w-8 h-8 rounded-full"
-                mode="scaleToFill"
-              />
+              <view
+                class="bg-blue-6 color-white timelineavatar rounded-full flex justify-center items-center w-7 h-7"
+                >{{ item.processInstance.startUser.nickname[0] }}</view
+              >
             </view>
             <text class="truncate w-36">{{
               item.processInstance.startUser.nickname
