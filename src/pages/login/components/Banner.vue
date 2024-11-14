@@ -67,18 +67,21 @@
   /** 获取租户列表 */
   async function getTenantList() {
     try {
+      // 加载租户
       loading.value = true
       tenantList.value = (await getTenants()) as []
+
+      // 默认选中租户
       const tenantId = getTenantId()
-      if (tenantId) {
-        currentTenant.value = tenantList.value.find(
-          (item) => item.id === tenantId
-        )
-        emits('update:tenantId', tenantId)
-        return
+      let tenant = tenantList.value.find((item) => item.id === tenantId)
+      if (!tenant && tenantList.value.length > 0) {
+        tenant = tenantList.value[0]
       }
-      currentTenant.value = tenantList.value[0]
-      emits('update:tenantId', currentTenant.value.id)
+      if (tenant) {
+        selectTenant({
+          selectedItems: tenant
+        })
+      }
     } catch (error) {
       console.error('[getTenantList][加载租户异常]', error)
     } finally {
@@ -96,7 +99,6 @@
 
   /** 初始化 */
   onMounted(() => {
-    // TODO xiaohong：首次打开时，需要从 getTenantId 加载租户。如果没有，则默认选择第一个。
     getTenantList()
   })
 </script>
