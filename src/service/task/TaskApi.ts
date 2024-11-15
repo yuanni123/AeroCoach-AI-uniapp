@@ -1,4 +1,4 @@
-import { http, httpGet, httpPost } from '@/utils/http'
+import { http, httpGet, httpPost, httpPut } from '@/utils/http'
 
 // TODO 测试使用  拒绝anysripe
 // 查询待办流程分页列表
@@ -19,10 +19,10 @@ export const getProcessInstanceMyPage = (params: any): Promise<any> => {
 }
 // 审批通过
 export const approveTask = (data: any): Promise<any> => {
-  return httpPost<any>('/bpm/task/approve', data)
+  return httpPut<any>('/bpm/task/approve', data)
 }
 
 // 审批不通过
 export const rejectTask = (data: any): Promise<any> => {
-  return httpPost<any>('/bpm/task/reject', data)
+  return httpPut<any>('/bpm/task/reject', data)
 }

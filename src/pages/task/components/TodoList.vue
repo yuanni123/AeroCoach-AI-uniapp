@@ -45,7 +45,7 @@
       >
         <view
           class="w-1/2 h-14 flex justify-center items-center border-solid border-b-0 border-r-1 border-l-0 border-t-0 border-[#E3E2E2]"
-          @click="reject"
+          @click="reject(item)"
         >
           <text class="text-blue-500 text-lg font-semibold">拒绝</text>
         </view>
@@ -76,8 +76,12 @@
       url: '/pages/task/components/ApprovePage' + '?id=' + itemObj.id
     })
   }
-  // todo 拒绝流程功能
-  function reject() {}
+  const reject = async (itemObj: any) => {
+    // 跳转到拒绝页面
+    uni.navigateTo({
+      url: '/pages/task/components/RejectPage' + '?id=' + itemObj.id
+    })
+  }
 </script>
 
 <style lang="scss" scoped></style>
