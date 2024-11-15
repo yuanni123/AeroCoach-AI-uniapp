@@ -28,10 +28,20 @@ export const getCode = (data: Recordable) => {
 
 /** 账号 + 密码登录 */
 export const login = (data: object) => {
-  return http({
-    url: '/system/auth/login',
-    method: 'POST',
-    data
+  // return http({
+  //   url: '/system/auth/login',
+  //   method: 'POST',
+  //   data
+  // })
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(
+        Mock.mock({
+          accessToken: '@guid',
+          refreshToken: '@guid'
+        })
+      )
+    }, 2000)
   })
 }
 
@@ -42,5 +52,22 @@ export const loginOut = () => {
 
 /** 获取用户信息 */
 export const getInfo = (): Promise<UserInfoVO> => {
-  return httpGet<UserInfoVO>('/system/auth/get-permission-info')
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(
+        Mock.mock({
+          permissions: [],
+          roles: [],
+          isSetUser: true,
+          user: {
+            id: 0,
+            avatar: '',
+            nickname: '@cname',
+            deptId: 0
+          }
+        })
+      )
+    }, 2000)
+  })
+  // return httpGet<UserInfoVO>('/system/auth/get-permission-info')
 }
