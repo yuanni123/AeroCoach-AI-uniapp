@@ -19,7 +19,11 @@ interface NavigateToOptions {
        "/pages/role/edit" |
        "/pages/role/index" |
        "/pages/role/show" |
-       "/pages/colab/detail/index";
+       "/pages/colab/detail/index" |
+       "/pages/my/contact-service/index" |
+       "/pages/my/helper/index" |
+       "/pages/my/mail/index" |
+       "/pages/my/system-setting/index";
 }
 interface RedirectToOptions extends NavigateToOptions {}
 
