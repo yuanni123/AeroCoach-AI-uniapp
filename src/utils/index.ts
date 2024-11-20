@@ -1,6 +1,6 @@
 import { pages, subPackages, tabBar } from '@/pages.json'
 import { isMp } from './platform'
-import {debug} from '@uni-helper/vite-plugin-uni-pages';
+import { debug } from '@uni-helper/vite-plugin-uni-pages'
 
 const getLastPage = () => {
   // getCurrentPages() 至少有1个元素，所以不再额外判断
@@ -82,7 +82,10 @@ export const getAllPages = (key = 'needLogin') => {
   // 这里处理主包
   const mainPages = [
     ...pages
-      .filter((page) => page[key] || !!key)
+      .filter((page) => {
+        if (page.path.includes('login')) return false
+        return !!key || page[key]
+      })
       .map((page) => ({
         ...page,
         path: `/${page.path}`
@@ -95,7 +98,10 @@ export const getAllPages = (key = 'needLogin') => {
     const { root } = subPageObj
 
     subPageObj.pages
-      .filter((page) => page[key] || !!key)
+      .filter((page) => {
+        if (page.path.includes('login')) return false
+        return !!key || page[key]
+      })
       .forEach((page: { path: string } & Record<string, any>) => {
         subPages.push({
           ...page,
