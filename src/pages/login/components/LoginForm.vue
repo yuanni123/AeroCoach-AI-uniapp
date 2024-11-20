@@ -59,7 +59,6 @@
 </template>
 
 <script setup lang="ts">
-  // TODO @小红：如果未登录的用户，自动跳转到登录页
   import { useToast } from 'wot-design-uni'
   import { login } from '@/service/login/LoginAPI'
   import { useUserStore } from '@/store'

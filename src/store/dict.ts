@@ -17,7 +17,8 @@ export const useDictStore = defineStore(
     // actions methods
     const setDictMap = async () => {
       // 获取字典
-      const data = await getSimpleDictDataList()
+      const data = []
+      // const data = await getSimpleDictDataList()
       console.log(data)
       // 设置数据
       const dictDataMap = new Map<string, any>()
