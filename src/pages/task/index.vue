@@ -11,39 +11,43 @@
 
 <template>
   <view class="h-full w-full flex flex-col justify-center items-center">
-    <view class="h-full w-full sticky top-0 z-10">
-      <!-- tabs 切换 -->
-      <wd-tabs @change="onTabsChange" color="#2a6be5ca">
-        <block v-for="(item, index) in state.tabs" :key="index">
-          <wd-tab
-            :title="index === 0 ? `${item} (${state.toDoSum})` : `${item}`"
-            :name="item"
+    <wd-sticky class="h-full w-full">
+      <view class="h-full !w-[100vw]">
+        <!-- tabs 切换 -->
+        <wd-tabs @change="onTabsChange" color="#2a6be5ca">
+          <block v-for="(item, index) in state.tabs" :key="index">
+            <wd-tab
+              :title="index === 0 ? `${item} (${state.toDoCount})` : `${item}`"
+              :name="item"
+            />
+          </block>
+        </wd-tabs>
+        <view class="h-full w-full">
+          <!-- TODO @alwayssuper：最好用更明确的条件。例如说 [0, 1].include(state.tabIndex)。 -->
+          <!-- TODO @alwayssuper：clean 貌似爆红了。 -->
+          <wd-search
+            v-model="state.search.keyword"
+            :placeholder="
+              [0, 1].includes(state.tabIndex)
+                ? '请输入任务名称'
+                : '请输入流程名称'
+            "
+            @search="search"
+            @cancel="cancel"
+            maxlength="10"
+            placeholder-left
+            cancel-txt="筛选"
           />
-        </block>
-      </wd-tabs>
-      <view class="h-full w-full">
-        <!-- TODO @alwayssuper：最好用更明确的条件。例如说 [0, 1].include(state.tabIndex)。 -->
-        <!-- TODO @alwayssuper：clean 貌似爆红了。 -->
-        <wd-search
-          v-model="state.search.keyword"
-          :placeholder="
-            state.tabIndex < 2 ? '请输入任务名称' : '请输入流程名称'
-          "
-          @search="search"
-          @clear="clear"
-          @cancel="cancel"
-          maxlength="10"
-          placeholder-left
-          cancel-txt="更多"
-        />
+        </view>
       </view>
-    </view>
+    </wd-sticky>
     <view>
       <TodoList :pagination="state.pagination" v-if="state.tabIndex === 0" />
       <DoneList :pagination="state.pagination" v-if="state.tabIndex === 1" />
       <CopyList :pagination="state.pagination" v-if="state.tabIndex === 2" />
       <MyTaskList :pagination="state.pagination" v-if="state.tabIndex === 3" />
       <!-- TODO @alwayssuper：是不是要把 state.loadStatus 也加到 v-if 里哈 -->
+      <!-- 讨论：没有想清楚在这里添加state.loadStatus的逻辑QAQ -->
       <wd-status-tip
         v-if="state.pagination.total === 0"
         image="/static/images/empty.png"
@@ -58,52 +62,43 @@
   </view>
   <!-- TODO @alwayssuper：handleClose9 爆红 -->
   <wd-popup
-    title="筛选"
     v-model="state.showPopup"
     position="bottom"
     :safe-area-inset-bottom="true"
     custom-style="height: 250px; display: flex; flex-direction: column; justify-content: space-between;padding:20px 5px 100px 5px;"
-    @close="handleClose9"
-    :closable="true"
   >
-    <text class="custom-txt">弹弹弹</text>
     <!-- TODO @alwayssuper：handleConfirmPeriod 爆红 -->
     <view>
       <wd-datetime-picker
         v-if="state.tabIndex === 0 || state.tabIndex === 1"
         label="创建时间"
-        v-model="state.search.taskPeriod"
+        v-model="state.search.createTime"
         size="large"
-        @confirm="handleConfirmPeriod"
       />
       <wd-datetime-picker
         v-if="state.tabIndex === 2"
         label="抄送时间"
-        v-model="state.search.taskPeriod"
+        v-model="state.search.createTime"
         size="large"
-        @confirm="handleConfirmPeriod"
       />
       <wd-datetime-picker
         v-if="state.tabIndex === 3"
         label="发起时间"
-        v-model="state.search.taskPeriod"
+        v-model="state.search.createTime"
         size="large"
-        @confirm="handleConfirmPeriod"
       />
       <wd-picker
         v-if="state.tabIndex === 3"
         :columns="getIntDictOptions(DICT_TYPE.BPM_PROCESS_INSTANCE_STATUS)"
         label="流程状态"
-        v-model="state.search.processStatus"
-        @confirm="handleConfirmStatus"
+        v-model="state.search.status"
         size="large"
       />
       <wd-picker
         v-if="state.tabIndex === 3"
         :columns="state.categoryList"
         label="流程分类"
-        v-model="state.search.processClass"
-        @confirm="handleConfirmClass"
+        v-model="state.search.categoryId"
         size="large"
       />
     </view>
@@ -132,14 +127,14 @@
   const state = reactive({
     tabs: ['待办', '已办', '抄送我', '已发起'], // tabs的标题 TODO @@alwayssuper 中英文之间，需要空格。https://github.com/ruanyf/document-style-guide
     tabIndex: 0, // tabs 的索引
-    toDoSum: 0, // tabs 的待办流程总数 TODO @alwayssuper 变量建议用 todoCount。因为不是求和，而是待办数量
+    toDoCount: 0, // tabs 的待办流程总数 TODO @alwayssuper 变量建议用 todoCount。因为不是求和，而是待办数量
     showPopup: false, // 筛选弹窗控制
     categoryList: [], // 流程分类列表
     search: {
       keyword: '', // 关键词
-      processStatus: undefined, // 流程状态的索引 TODO @alwayssuper，改成 status
-      processClass: undefined, // 流程分类的索引 TODO @alwayssuper，改成 categoryId
-      taskPeriod: [] // 流程所在时间范围 TODO @alwayssuper createTime，和后端的字段一直，会好维护点
+      status: undefined, // 流程状态的索引 TODO @alwayssuper，改成 status
+      categoryId: undefined, // 流程分类的索引 TODO @alwayssuper，改成 categoryId
+      createTime: [] // 流程所在时间范围 TODO @alwayssuper createTime，和后端的字段一直，会好维护点
     },
     pagination: {
       list: [],
@@ -152,12 +147,13 @@
 
   // TODO @alwayssuper 建议用 name。tabName。这样，它可以是 todo、done、copy、myTask
   // 选中tab
-  function onTabsChange(e: { index: number }) {
-    state.tabIndex = e.index
+  function onTabsChange(tabName: { index: number }) {
+    state.tabIndex = tabName.index
     paginationNull()
     // TODO @alwayssuper：tab 切换的时候，是不是不用去掉搜搜条件哈。
-    keywordNull()
-    loadDataAccordingToTab()
+    // 讨论：在四个子页面的搜索中，有任务名称搜索和流程名称搜索两种关键词，但都仅靠 placeholder 提示是哪一种 keyword，如果不重置，则带着 keyword 跳转，遮挡 placeholder，可能会影响使用流程。
+    resetSearch()
+    loadData()
   }
   // TODO @alwayssuper：注释使用 /** */ 主要 idea 可以高亮的更明显哈
   // 重头加载代码
@@ -167,18 +163,19 @@
     state.pagination.pageNo = 1
     state.pagination.pageSize = 6
   }
+
   // TODO @alwayssuper：方法和方法之间，最后有空行，这样，看起来更清晰。
   // 初始化搜索信息
   // TODO @alwayssuper：resetSearch，会更好点。
-  function keywordNull() {
+  function resetSearch() {
     state.search.keyword = ''
-    state.search.processClass = undefined
-    state.search.processStatus = undefined
-    state.search.taskPeriod = []
+    state.search.categoryId = undefined
+    state.search.status = undefined
+    state.search.createTime = []
   }
   // 根据tab加载数据
   // TODO @alwayssuper：loadData 就好啦。
-  function loadDataAccordingToTab() {
+  function loadData() {
     switch (state.tabIndex) {
       case 0:
         getTaskTodoList()
@@ -198,6 +195,7 @@
   function setLoadingStatus() {
     state.loadStatus = 'loading'
   }
+
   // 更新分页信息
   function updatePagination(data: { list: any[]; total: number }) {
     state.pagination.list = _.concat(state.pagination.list, data.list)
@@ -208,54 +206,75 @@
 
   // 获取待办流程列表
   const getTaskTodoList = async () => {
-    setLoadingStatus()
-    // TODO @alwayssuper：最好 try catch。万一请求失败。参考后端 vue3 的写法
-    const data = await getTaskTodoPage({
-      pageNo: state.pagination.pageNo,
-      pageSize: state.pagination.pageSize,
-      name: state.search.keyword,
-      createTime: formatTimestamps(state.search.taskPeriod)
-    })
-    updatePagination(data)
-    state.toDoSum = data.total
+    try {
+      setLoadingStatus()
+      // TODO @alwayssuper：最好 try catch。万一请求失败。参考后端 vue3 的写法
+      // 讨论：找到的H5后台vue3的使用情况是结合了饿了么列表组件，准备后续参考他人在uniapp的try catch机制QAQ
+      const data = await getTaskTodoPage({
+        pageNo: state.pagination.pageNo,
+        pageSize: state.pagination.pageSize,
+        name: state.search.keyword,
+        createTime: formatTimestamps(state.search.createTime)
+      })
+      updatePagination(data)
+      state.toDoCount = data.total
+    } catch (error) {
+      // 处理请求错误
+      console.error('获取待办流程列表失败:', error)
+    }
   }
 
   // 获取已办流程列表
   const getTaskDoneList = async () => {
-    setLoadingStatus()
-    const data = await getTaskDonePage({
-      pageNo: state.pagination.pageNo,
-      pageSize: state.pagination.pageSize,
-      name: state.search.keyword,
-      createTime: formatTimestamps(state.search.taskPeriod)
-    })
-    updatePagination(data)
+    try {
+      setLoadingStatus()
+      const data = await getTaskDonePage({
+        pageNo: state.pagination.pageNo,
+        pageSize: state.pagination.pageSize,
+        name: state.search.keyword,
+        createTime: formatTimestamps(state.search.createTime)
+      })
+      updatePagination(data)
+    } catch (error) {
+      // 处理请求错误
+      console.error('获取已办流程列表:', error)
+    }
   }
 
   // 获取抄送我的流程列表
   const getProcessInstanceCopyList = async () => {
-    setLoadingStatus()
-    const data = await getProcessInstanceCopyPage({
-      pageNo: state.pagination.pageNo,
-      pageSize: state.pagination.pageSize,
-      processInstanceName: state.search.keyword,
-      createTime: formatTimestamps(state.search.taskPeriod)
-    })
-    updatePagination(data)
+    try {
+      setLoadingStatus()
+      const data = await getProcessInstanceCopyPage({
+        pageNo: state.pagination.pageNo,
+        pageSize: state.pagination.pageSize,
+        processInstanceName: state.search.keyword,
+        createTime: formatTimestamps(state.search.createTime)
+      })
+      updatePagination(data)
+    } catch (error) {
+      // 处理请求错误
+      console.error('获取抄送我的流程列表:', error)
+    }
   }
 
   // 获取已发起流程列表
   const getProcessInstanceMyList = async () => {
-    setLoadingStatus()
-    const data = await getProcessInstanceMyPage({
-      pageNo: state.pagination.pageNo,
-      pageSize: state.pagination.pageSize,
-      name: state.search.keyword,
-      category: state.search.processClass,
-      status: state.search.processStatus,
-      createTime: formatTimestamps(state.search.taskPeriod)
-    })
-    updatePagination(data)
+    try {
+      setLoadingStatus()
+      const data = await getProcessInstanceMyPage({
+        pageNo: state.pagination.pageNo,
+        pageSize: state.pagination.pageSize,
+        name: state.search.keyword,
+        category: state.search.categoryId,
+        status: state.search.status,
+        createTime: formatTimestamps(state.search.createTime)
+      })
+      updatePagination(data)
+    } catch (error) {
+      // 处理请求错误
+      console.error('获取已发起流程列表:', error)
+    }
   }
 
   // 加载更多
@@ -264,13 +283,13 @@
       return
     }
     state.pagination.pageNo++
-    loadDataAccordingToTab()
+    loadData()
   }
   // 获取流程分类列表
   const getCategoryList = async () => {
     const data = await getCategorySimpleList()
 
-    // todo 可以做个专门适配的钩子函数
+    // TODO 可以做个专门适配的钩子函数
     // 转换为该 ui 组件选取器的属性
     data.forEach((category: CategoryVO) => {
       state.categoryList.push({
@@ -281,7 +300,7 @@
   }
   function search() {
     paginationNull()
-    loadDataAccordingToTab()
+    loadData()
     state.showPopup = false
   }
   function cancel() {
@@ -289,7 +308,6 @@
   }
 
   onLoad(() => {
-    getTaskTodoList()
     getCategoryList()
   })
   onReachBottom(() => {

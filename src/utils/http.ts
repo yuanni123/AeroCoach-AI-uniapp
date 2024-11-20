@@ -167,8 +167,44 @@ export const httpPost = <T>(
   })
 }
 
+/**
+ * PUT 请求
+ * @param url 后台地址
+ * @param data 请求body参数
+ * @param query 请求query参数（可选）
+ * @returns
+ */
+export const httpPut = <T>(
+  url: string,
+  data?: Record<string, any>,
+  query?: Record<string, any>
+) => {
+  return http<T>({
+    url,
+    query,
+    data,
+    method: 'PUT'
+  })
+}
+
+/**
+ * DELETE 请求
+ * @param url 后台地址
+ * @param query 请求query参数（可选）
+ * @returns
+ */
+export const httpDelete = <T>(url: string, query?: Record<string, any>) => {
+  return http<T>({
+    url,
+    query,
+    method: 'DELETE'
+  })
+}
+
 http.get = httpGet
 http.post = httpPost
+http.put = httpPut
+http.delete = httpDelete
 
 const refreshToken = async () => {
   return await uni.request({

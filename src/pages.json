@@ -201,6 +201,20 @@
       "style": {
         "navigationBarTitleText": "系统设置"
       }
+    },
+    {
+      "path": "pages/task/components/ApprovePage",
+      "type": "page",
+      "style": {
+        "navigationBarTitleText": "同意"
+      }
+    },
+    {
+      "path": "pages/task/components/RejectPage",
+      "type": "page",
+      "style": {
+        "navigationBarTitleText": "拒绝"
+      }
     }
   ],
   "subPackages": []

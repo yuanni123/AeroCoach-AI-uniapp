@@ -26,11 +26,10 @@
         <view class="flex justify-between items-center text-sm mb-2">
           <view class="flex items-center">
             <view class="mr-3">
-              <image
-                :src="'/static/images/avatar1.jpg'"
-                class="w-8 h-8 rounded-full"
-                mode="scaleToFill"
-              />
+              <view
+                class="bg-blue-6 color-white timelineavatar rounded-full flex justify-center items-center w-7 h-7"
+                >{{ item.processInstance.startUser.nickname[0] }}</view
+              >
             </view>
             <text class="truncate w-36">{{
               item.processInstance.startUser.nickname
@@ -42,19 +41,19 @@
         </view>
       </view>
       <view
-        class="flex justify-between h-14 items-center border-solid border-b-0 border-x-0 border-t-[1px] border-[#E3E2E2]"
+        class="flex justify-between h-12 items-center border-solid border-b-0 border-x-0 border-t-[1px] border-[#E3E2E2]"
       >
         <view
           class="w-1/2 h-14 flex justify-center items-center border-solid border-b-0 border-r-1 border-l-0 border-t-0 border-[#E3E2E2]"
-          @click="reject"
+          @click="reject(item)"
         >
-          <text class="text-blue-500 text-lg">拒绝</text>
+          <text class="text-blue-500 text-lg font-semibold">拒绝</text>
         </view>
         <view
           class="w-1/2 h-14 flex justify-center items-center"
-          @click="agree"
+          @click="agree(item)"
         >
-          <text class="text-blue-500 text-lg">同意</text>
+          <text class="text-blue-500 text-lg font-semibold">同意</text>
         </view>
       </view>
     </view>
@@ -71,10 +70,18 @@
       }
     }
   })
-  // todo 拒绝流程功能
-  function reject() {}
-  // todo 同意流程功能
-  function agree() {}
+  const agree = async (itemObj: any) => {
+    // 跳转到同意页面
+    uni.navigateTo({
+      url: '/pages/task/components/ApprovePage' + '?id=' + itemObj.id
+    })
+  }
+  const reject = async (itemObj: any) => {
+    // 跳转到拒绝页面
+    uni.navigateTo({
+      url: '/pages/task/components/RejectPage' + '?id=' + itemObj.id
+    })
+  }
 </script>
 
 <style lang="scss" scoped></style>
