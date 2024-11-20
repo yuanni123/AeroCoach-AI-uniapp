@@ -10,7 +10,6 @@
   <view class="helper-page">
     <wd-input
       custom-class="head-input"
-      custom-input-class="head-input-content"
       v-model="inputValue"
       prefix-icon="search"
       focus
@@ -41,6 +40,7 @@
             :title="item.text"
             :key="idx"
             is-link
+            use-slot
           >
             <template #icon>
               <view class="prefix-icon">
@@ -82,19 +82,23 @@
 <style scoped lang="scss">
   :deep(.head-input) {
     margin: 5px 8px;
-    border-radius: 17px;
     .wd-input__prefix {
       padding-left: 8px;
+      .wd-icon {
+        vertical-align: text-top;
+      }
     }
   }
 
-  :deep(.head-input-content) {
-    background-color: #f2f2f2;
-  }
-
   .prefix-icon {
-    width: 18px;
-    height: 18px;
+    width: var(--wot-card-fs, var(--wot-fs-content, 18px));
+    height: var(--wot-card-fs, var(--wot-fs-content, 24px));
     margin-right: 8px;
+    img,
+    image {
+      width: var(--wot-card-fs, var(--wot-fs-content, 18px));
+      height: var(--wot-card-fs, var(--wot-fs-content, 18px));
+      vertical-align: sub;
+    }
   }
 </style>
