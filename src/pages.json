@@ -133,7 +133,7 @@
       "type": "page",
       "layout": "tabbar",
       "style": {
-        "navigationBarTitleText": "我的"
+        "navigationBarTitleText": "我的信息"
       }
     },
     {
@@ -169,6 +169,38 @@
       "type": "page",
       "style": {
         "navigationBarTitleText": "审批详情"
+      }
+    },
+    {
+      "path": "pages/my/contact-service/index",
+      "type": "page",
+      "layout": "tabbar",
+      "style": {
+        "navigationBarTitleText": "联系客服"
+      }
+    },
+    {
+      "path": "pages/my/helper/index",
+      "type": "page",
+      "layout": "tabbar",
+      "style": {
+        "navigationBarTitleText": "帮助中心"
+      }
+    },
+    {
+      "path": "pages/my/mail/index",
+      "type": "page",
+      "layout": "tabbar",
+      "style": {
+        "navigationBarTitleText": "站内信"
+      }
+    },
+    {
+      "path": "pages/my/system-setting/index",
+      "type": "page",
+      "layout": "tabbar",
+      "style": {
+        "navigationBarTitleText": "系统设置"
       }
     }
   ],
