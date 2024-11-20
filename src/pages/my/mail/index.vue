@@ -7,6 +7,7 @@
 }
 </route>
 <template>
+  <!-- TODO @guanhai：站内信，英文应该是 notify 哈 -->
   <view></view>
 </template>
 

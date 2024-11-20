@@ -100,7 +100,6 @@
     {
       "path": "pages/login/index",
       "type": "page",
-      "needLogin": false,
       "style": {
         "navigationStyle": "custom",
         "navigationBarTitleText": "登录页面"

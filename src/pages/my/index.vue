@@ -8,8 +8,9 @@
 }
 </route>
 <template>
-  <!-- TODO @芋艿：把 my/index.vue 掉，复制到 pages/my/index.vue 下，然后把相关的登录状态补上 -->
+  <!-- TODO @guanhai：相关的 style，都换成 unocss -->
   <view class="main">
+    <!-- 头部：个人信息 -->
     <view class="head-card customer-card">
       <wd-row :gutter="10" style="display: block; height: 50px">
         <wd-col :span="4">
@@ -34,7 +35,7 @@
               :lines="2"
               lineHeight="50px"
               @click="handleLogin"
-            ></wd-text>
+            />
           </div>
         </wd-col>
         <wd-col :span="8">
@@ -48,13 +49,15 @@
               icon="info-circle"
               plain
               hairline
-              >个人信息</wd-button
             >
+              个人信息
+            </wd-button>
           </div>
         </wd-col>
       </wd-row>
     </view>
 
+    <!-- 【我的】相关 card 列表 -->
     <view class="customer-card">
       <wd-row :gutter="0" style="display: block; height: 32px">
         <wd-col custom-class="card-line" :span="3">
@@ -64,6 +67,8 @@
       </wd-row>
     </view>
 
+    <!-- 【系统】相关 card 列表 -->
+    <!-- TODO guanhai：字和 icon 没有对齐 -->
     <view class="customer-card">
       <wd-row :gutter="0" style="display: block; height: 32px">
         <wd-col custom-class="card-line" :span="3">
@@ -115,19 +120,7 @@
 </template>
 
 <script setup lang="ts">
-  // TODO @runslowly：处理未登录状态
-  // TODO @runslowly：处理已登录的信息
-
-  // TODO @runslowly：https://docs.qq.com/doc/DUGVWbXB0cE1pTFh1，对应第一个板块是（个人信息、站内信）、第二个版本是（联系客服、帮助中心、系统设置）
-  // TODO @runslowly：1、个人信息，跳转到个人信息，就可以了
-  // TODO @站内信：2、弹出个提示就好。后续再单独拆任务
-  // TODO @联系客服：参考文档。就放一个二维码、拨打电话那个。
-  // TODO @帮助中心：参考文档。帮助内容就写死就好了，主要有个列表就 ok 拉
-  // TODO @系统设置：参考文档。重点是支持退出、和关于我们
   import { useUserStore } from '@/store'
-  import { useMessage } from 'wot-design-uni'
-  import { getAccessToken } from '@/utils/auth'
-  const message = useMessage()
 
   const userStore = useUserStore()
   const {
@@ -135,38 +128,36 @@
       user: { avatar, nickname }
     }
   } = userStore
+  const user = ref<any>({})
 
+  // TODO @guanhai：管理后台 uniapp，默认需要登录。所以应该就没有 handleLogin 的情况啦。
+  /** 跳转登录 */
   const handleLogin = () => {
     uni.redirectTo({ url: '/pages/login/index' })
   }
-  const handleLogout = async () => {
-    message
-      .confirm({
-        msg: '确定退出登录？',
-        title: '退出登录'
-      })
-      .then(async () => {
-        await userStore.LogOut()
-        uni.redirectTo({ url: '/pages/login/index' })
-      })
-  }
+
+  /** 跳转个人信息 */
   const handleToUserInfo = () => {
     uni.navigateTo({ url: '/pages/my-info/index' })
   }
+
+  /** 跳转帮助中心 */
   const handleToHelper = () => {
     uni.navigateTo({ url: '/pages/my/helper/index' })
   }
+
+  /** 跳转联系客服 */
   const handleToContactService = () => {
     uni.navigateTo({ url: '/pages/my/contact-service/index' })
   }
+
+  /** 跳转系统设置 */
   const handleToSystemSetting = () => {
     uni.navigateTo({ url: '/pages/my/system-setting/index' })
   }
 
-  const user = ref<any>({})
-
+  /** 初始化 */
   onLoad((_option) => {
-    //
     user.value = userStore.userInfo.user
   })
 </script>
