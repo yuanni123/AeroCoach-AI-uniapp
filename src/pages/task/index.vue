@@ -34,7 +34,7 @@
           @cancel="cancel"
           maxlength="10"
           placeholder-left
-          cancel-txt="筛选"
+          cancel-txt="更多"
         />
       </view>
     </view>
@@ -58,12 +58,15 @@
   </view>
   <!-- TODO @alwayssuper：handleClose9 爆红 -->
   <wd-popup
+    title="筛选"
     v-model="state.showPopup"
     position="bottom"
     :safe-area-inset-bottom="true"
     custom-style="height: 250px; display: flex; flex-direction: column; justify-content: space-between;padding:20px 5px 100px 5px;"
     @close="handleClose9"
+    :closable="true"
   >
+    <text class="custom-txt">弹弹弹</text>
     <!-- TODO @alwayssuper：handleConfirmPeriod 爆红 -->
     <view>
       <wd-datetime-picker

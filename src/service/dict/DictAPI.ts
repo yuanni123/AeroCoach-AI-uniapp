@@ -14,5 +14,14 @@ export type DictDataVO = {
 }
 
 export const getSimpleDictDataList = (): Promise<DictState> => {
+  if (true) {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve(
+          []
+        )
+      }, 2000)
+    })
+  }
   return httpGet<DictState>('/system/dict-data/simple-list')
 }

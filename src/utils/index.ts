@@ -1,5 +1,6 @@
 import { pages, subPackages, tabBar } from '@/pages.json'
 import { isMp } from './platform'
+import {debug} from '@uni-helper/vite-plugin-uni-pages';
 
 const getLastPage = () => {
   // getCurrentPages() 至少有1个元素，所以不再额外判断
