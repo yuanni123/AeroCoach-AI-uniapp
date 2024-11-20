@@ -43,10 +43,10 @@
 <script setup lang="ts">
   import QRCode from '@/static/images/QRCode.png'
 
-  const handleSaveQRCode = (fileName: string = 'weixin.png') => {
+  const handleSaveQRCode = () => {
     const a = document.createElement('a')
     a.href = QRCode
-    a.download = fileName
+    a.download = 'weixin_qrcode.png'
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
@@ -69,6 +69,11 @@
     .contact-qrcode {
       width: 140px;
       height: 140px;
+      img,
+      image {
+        width: 100%;
+        height: 100%;
+      }
     }
     .save-qrcode {
       width: 100%;
