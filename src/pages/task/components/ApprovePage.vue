@@ -20,7 +20,7 @@
         :maxlength="500"
         show-word-limit
         required
-      ></wd-textarea>
+      />
     </view>
   </wd-card>
   <wd-button
