@@ -164,6 +164,14 @@
       "type": "page"
     },
     {
+      "path": "pages/user/index",
+      "type": "page",
+      "layout": "default",
+      "style": {
+        "navigationBarTitleText": "用户管理"
+      }
+    },
+    {
       "path": "pages/colab/detail/index",
       "type": "page",
       "style": {
@@ -200,20 +208,6 @@
       "layout": "tabbar",
       "style": {
         "navigationBarTitleText": "系统设置"
-      }
-    },
-    {
-      "path": "pages/task/components/ApprovePage",
-      "type": "page",
-      "style": {
-        "navigationBarTitleText": "同意"
-      }
-    },
-    {
-      "path": "pages/task/components/RejectPage",
-      "type": "page",
-      "style": {
-        "navigationBarTitleText": "拒绝"
       }
     }
   ],
