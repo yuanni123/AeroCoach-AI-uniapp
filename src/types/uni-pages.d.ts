@@ -19,6 +19,7 @@ interface NavigateToOptions {
        "/pages/role/edit" |
        "/pages/role/index" |
        "/pages/role/show" |
+       "/pages/user/index" |
        "/pages/colab/detail/index" |
        "/pages/my/contact-service/index" |
        "/pages/my/helper/index" |

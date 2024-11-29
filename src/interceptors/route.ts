@@ -41,6 +41,7 @@ const navigateToInterceptor = {
   // 注意，这里的url是 '/' 开头的，如 '/pages/index/index'，跟 'pages.json' 里面的 path 不同
   // 拦截前触发
   async invoke(option) {
+    // debugger
     const { url } = option
     console.log('navigateToInterceptor invoke')
     // console.log(url) // /pages/route-interceptor/index?name=feige&age=30
@@ -87,7 +88,7 @@ const navigateToInterceptor = {
     } else {
       // 当前页面需要登录，但是获取不到token，这个时候跳转到登录页面
       uni.navigateTo({ url: '/pages/login/index' })
-      return option
+      // return option
     }
   }
 }
@@ -97,5 +98,7 @@ export const routeInterceptor = {
     uni.addInterceptor('navigateTo', navigateToInterceptor)
     uni.addInterceptor('reLaunch', navigateToInterceptor)
     uni.addInterceptor('redirectTo', navigateToInterceptor)
+    uni.addInterceptor('switchTab', navigateToInterceptor)
+    uni.addInterceptor('navigateBack', navigateToInterceptor)
   }
 }
