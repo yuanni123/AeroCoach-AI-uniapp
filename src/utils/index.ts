@@ -83,6 +83,7 @@ export const getAllPages = (key = 'needLogin') => {
   const mainPages = [
     ...pages
       .filter((page) => {
+        // TODO @xiaohong：为啥这里要特殊判断呀。
         if (page.path.includes('login')) return false
         return !!key || page[key]
       })
@@ -99,6 +100,7 @@ export const getAllPages = (key = 'needLogin') => {
 
     subPageObj.pages
       .filter((page) => {
+        // TODO @xiaohong：为啥这里要特殊判断呀。
         if (page.path.includes('login')) return false
         return !!key || page[key]
       })

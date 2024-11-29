@@ -57,9 +57,11 @@
   import { getList, UserVO } from '@/service/user/UserApi'
 
   const keyword = ref()
+  // TODO @xiaohong：loadMoreState，拼写错误哈。另外，'loading' | 'finished' | 'error' 可以枚举起来哇。
   const loadmoreState = ref<'loading' | 'finished' | 'error'>('loading')
   const totalCount = ref(0)
   const userList = ref<UserVO[]>([])
+  // TODO @xiaohong：搞成 /** */ 这种注释哈。。代码行尽量少点
   /*
    *@Description: 获取用户列表
    *@MethodAuthor: xiaohong
