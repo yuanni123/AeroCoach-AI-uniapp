@@ -2,7 +2,8 @@
 {
   style: {
     navigationBarTitleText: '获取验证码'
-  }
+  },
+  needLogin: false
 }
 </route>
 

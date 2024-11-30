@@ -3,7 +3,8 @@
   style: {
     navigationStyle: 'custom',
     navigationBarTitleText: '登录页面'
-  }
+  },
+  needLogin: false
 }
 </route>
 

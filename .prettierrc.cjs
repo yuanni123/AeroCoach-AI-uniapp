@@ -12,8 +12,8 @@ module.exports = {
     {
       files: '*.json',
       options: {
-        trailingComma: 'none',
-      },
-    },
-  ],
+        trailingComma: 'none'
+      }
+    }
+  ]
 }

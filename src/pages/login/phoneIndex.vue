@@ -2,7 +2,8 @@
 {
   style: {
     navigationBarTitleText: ''
-  }
+  },
+  needLogin: false
 }
 </route>
 
