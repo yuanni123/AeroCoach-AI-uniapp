@@ -13,26 +13,48 @@
       <wd-search
         v-model="keyword"
         :maxlength="20"
-        cancel-txt="搜索"
         class="!w-[100vw] mb-3"
         @clear="getUserList"
         @focus="getUserList"
         @search="getUserList"
-      />
+      >
+        <template #suffix>
+          <view
+            class="px-5 bg-white flex items-center justify-center"
+            @click="showFilter"
+          >
+            <wd-icon
+              name="filter"
+              size="22px"
+              custom-style="filter-custom-style"
+            />
+          </view>
+        </template>
+      </wd-search>
     </wd-sticky>
     <wd-card
       v-for="user in userList"
       :key="user.id"
       :title="`${user.username}-【${user.job}】`"
+      custom-title-class="!py-0 !mb-3 !text-3.5"
+      custom-footer-class="!py-0"
+      @click="toUserDetail(user)"
     >
       <view class="flex gap-3 items-center">
         <wd-img
+          v-if="user.avatar"
           :src="user.avatar"
-          width="64"
-          height="64"
           :round="true"
+          width="42"
+          height="42"
           class="flex-none"
         />
+        <view
+          v-else
+          class="w-10.5 h-10.5 rounded-50% bg-gray-3 flex items-center justify-center text-5"
+        >
+          {{ user.username.charAt(0) }}
+        </view>
 
         <view class="flex flex-col">
           <wd-text :text="user.tel" prefix="电话：" :lines="1" />
@@ -40,51 +62,49 @@
           <wd-text :text="user.deptInfo" prefix="部门：" :lines="1" />
         </view>
       </view>
-      <template #footer>
-        <view>
-          <wd-button size="small" icon="edit" class="mr-1">编辑</wd-button>
-          <wd-button size="small" icon="delete" plain type="error"
-            >删除</wd-button
-          >
-        </view>
-      </template>
     </wd-card>
-    <wd-loadmore :state="loadmoreState" @reload="getUserList" />
+    <wd-loadmore :state="loadMoreState" @reload="getUserList" />
   </view>
 </template>
 
 <script lang="ts" setup>
   import { getList, UserVO } from '@/service/user/UserApi'
+  import { LoadMoreState } from '@/types/enums'
 
   const keyword = ref()
-  // TODO @xiaohong：loadMoreState，拼写错误哈。另外，'loading' | 'finished' | 'error' 可以枚举起来哇。
-  const loadmoreState = ref<'loading' | 'finished' | 'error'>('loading')
+  const loadMoreState = ref(LoadMoreState.loading)
   const totalCount = ref(0)
   const userList = ref<UserVO[]>([])
-  // TODO @xiaohong：搞成 /** */ 这种注释哈。。代码行尽量少点
-  /*
-   *@Description: 获取用户列表
-   *@MethodAuthor: xiaohong
-   *@Date: 2024-11-27 19:37:39
-   */
+
+  // 获取用户列表
   async function getUserList() {
     try {
       const { data, total } = await getList()
       totalCount.value = total
       userList.value = userList.value.concat(data)
       if (userList.value.length === totalCount.value) {
-        loadmoreState.value = 'finished'
+        loadMoreState.value = LoadMoreState.finished
       } else {
-        loadmoreState.value = 'loading'
+        loadMoreState.value = LoadMoreState.loading
       }
     } catch (error) {
-      loadmoreState.value = 'error'
+      loadMoreState.value = LoadMoreState.error
     }
+  }
+
+  // 筛选
+  function showFilter() {}
+
+  // 跳转到用户详情
+  function toUserDetail(user: UserVO) {
+    uni.navigateTo({
+      url: '/pages/user/show'
+    })
   }
 
   onReachBottom(() => {
     if (userList.value.length >= totalCount.value) {
-      loadmoreState.value = 'finished'
+      loadMoreState.value = LoadMoreState.finished
     } else {
       getUserList()
     }
@@ -96,5 +116,10 @@
 </script>
 
 <style lang="scss" scoped>
-  //
+  :deep(.wd-text.is-default) {
+    font-size: 12px;
+    uni-text {
+      color: var(--wot-search-cancel-color, rgba(0, 0, 0, 0.65));
+    }
+  }
 </style>

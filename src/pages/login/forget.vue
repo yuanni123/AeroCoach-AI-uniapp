@@ -2,7 +2,8 @@
 {
   style: {
     navigationBarTitleText: '忘记密码'
-  }
+  },
+  needLogin: false
 }
 </route>
 
