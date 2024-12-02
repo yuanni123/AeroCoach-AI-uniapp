@@ -76,26 +76,28 @@
   const totalCount = ref(0)
   const userList = ref<UserVO[]>([])
 
-  // 获取用户列表
+  /** 获取用户列表 */
   async function getUserList() {
     try {
+      // 加载列表数据
       const { data, total } = await getList()
       totalCount.value = total
       userList.value = userList.value.concat(data)
-      if (userList.value.length === totalCount.value) {
-        loadMoreState.value = LoadMoreState.finished
-      } else {
-        loadMoreState.value = LoadMoreState.loading
-      }
+      // 设置加载状态
+      loadMoreState.value =
+        userList.value.length === totalCount.value
+          ? LoadMoreState.finished
+          : LoadMoreState.loading
     } catch (error) {
       loadMoreState.value = LoadMoreState.error
     }
   }
 
-  // 筛选
+  // TODO @xiaohong：坐等实现！
+  /** 筛选 */
   function showFilter() {}
 
-  // 跳转到用户详情
+  /** 跳转到用户详情 */
   function toUserDetail(user: UserVO) {
     uni.navigateTo({
       url: '/pages/user/show'
@@ -105,9 +107,10 @@
   onReachBottom(() => {
     if (userList.value.length >= totalCount.value) {
       loadMoreState.value = LoadMoreState.finished
-    } else {
-      getUserList()
+      return
     }
+    // 加载更多
+    getUserList()
   })
 
   onMounted(() => {
