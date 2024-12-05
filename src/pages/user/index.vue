@@ -19,16 +19,8 @@
         @search="getUserList"
       >
         <template #suffix>
-          <view
-            class="px-5 bg-white flex items-center justify-center"
-            @click="showFilter"
-          >
-            <wd-icon
-              name="filter"
-              size="22px"
-              custom-style="filter-custom-style"
-            />
-          </view>
+          <!-- 筛选的弹窗 -->
+          <filterDrawer />
         </template>
       </wd-search>
     </wd-sticky>
@@ -63,13 +55,23 @@
         </view>
       </view>
     </wd-card>
+    <!-- 加载更多 -->
     <wd-loadmore :state="loadMoreState" @reload="getUserList" />
+    <!-- 用户新增按钮 -->
+    <wd-fab
+      :expandable="false"
+      type="primary"
+      draggable
+      position="right-bottom"
+      @click="toUserForm"
+    />
   </view>
 </template>
 
 <script lang="ts" setup>
   import { getList, UserVO } from '@/service/user/UserApi'
   import { LoadMoreState } from '@/types/enums'
+  import filterDrawer from './components/filterDrawer.vue'
 
   const keyword = ref()
   const loadMoreState = ref(LoadMoreState.loading)
@@ -93,14 +95,16 @@
     }
   }
 
-  // TODO @xiaohong：坐等实现！
-  /** 筛选 */
-  function showFilter() {}
-
   /** 跳转到用户详情 */
   function toUserDetail(user: UserVO) {
     uni.navigateTo({
       url: '/pages/user/show'
+    })
+  }
+
+  function toUserForm() {
+    uni.navigateTo({
+      url: '/pages/user/edit'
     })
   }
 
