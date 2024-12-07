@@ -168,6 +168,14 @@
       "type": "page"
     },
     {
+      "path": "pages/user/edit",
+      "type": "page",
+      "layout": "default",
+      "style": {
+        "navigationBarTitleText": "新增用户"
+      }
+    },
+    {
       "path": "pages/user/index",
       "type": "page",
       "layout": "default",
