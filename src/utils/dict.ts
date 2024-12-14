@@ -3,7 +3,14 @@
  */
 import { useDictStore } from '@/store'
 
-const dictStore = useDictStore()
+let cachedDictStore = null
+
+const getDictStore = () => {
+  if (!cachedDictStore) {
+    cachedDictStore = useDictStore()
+  }
+  return cachedDictStore
+}
 /**
  * 获取 dictType 对应的数据字典数组
  *
@@ -27,6 +34,7 @@ export interface StringDictDataType extends DictDataType {
 }
 
 export const getDictOptions = (dictType: string) => {
+  const dictStore = getDictStore() // 确保仅在第一次调用时初始化
   return dictStore.getDictByType(dictType) || []
 }
 
