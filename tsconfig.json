@@ -20,7 +20,8 @@
       "@dcloudio/types",
       "@uni-helper/uni-types",
       "@types/wechat-miniprogram",
-      "wot-design-uni/global.d.ts"
+      "wot-design-uni/global.d.ts",
+      "vue/jsx" // 添加这一行解决组件template飘红的问题
     ]
   },
   "vueCompilerOptions": {
