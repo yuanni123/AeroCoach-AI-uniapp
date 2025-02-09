@@ -146,7 +146,7 @@
   })
 
   // TODO @alwayssuper 建议用 name。tabName。这样，它可以是 todo、done、copy、myTask
-  // 选中tab
+  // 选中 tab
   function onTabsChange(tabName: { index: number }) {
     state.tabIndex = tabName.index
     paginationNull()

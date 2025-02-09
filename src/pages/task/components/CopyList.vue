@@ -11,9 +11,9 @@
             {{ item.processInstanceName }}</text
           >
           <text
-            class="px-2 py-1 rounded-xl bg-indigo-100 text-blue-500 text-sm font-medium"
-            >查看详情</text
-          >
+            class="px-2 py-1 rounded-xl bg-indigo-100 text-blue-500 text-sm font-medium">
+            查看详情
+          </text>
         </view>
         <view class="w-full truncate mb-2">
           <text class="truncate"

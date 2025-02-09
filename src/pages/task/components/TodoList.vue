@@ -10,15 +10,17 @@
           <text class="font-bold text-xl text-black truncate w-54">{{
             item.processInstance.name
           }}</text>
+          <!-- todo 查看详情去掉，改成点击卡片，跳转到审批界面 -->
           <text
             class="px-2 py-1 rounded-xl bg-indigo-100 text-blue-600 text-sm font-medium"
             >查看详情</text
           >
         </view>
         <view class="w-full truncate mb-2">
-          <text class="truncate"
-            >单行文本:54354455465465465xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</text
-          >
+          <!-- TODO 摘要 -->
+          <text class="truncate">
+            单行文本:54354455465465465xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+          </text>
         </view>
         <view class="w-full truncate mb-2">
           <text class="truncate">单行文本:543544554654654584864</text>
@@ -40,6 +42,7 @@
           >
         </view>
       </view>
+      <!-- todo 审批拒绝、审批同意，没有接入 -->
       <view
         class="flex justify-between h-12 items-center border-solid border-b-0 border-x-0 border-t-[1px] border-[#E3E2E2]"
       >

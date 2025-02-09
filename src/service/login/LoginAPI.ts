@@ -28,21 +28,23 @@ export const getCode = (data: Recordable) => {
 
 /** 账号 + 密码登录 */
 export const login = (data: object) => {
-  // return http({
-  //   url: '/system/auth/login',
-  //   method: 'POST',
-  //   data
-  // })
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(
-        Mock.mock({
-          accessToken: '@guid',
-          refreshToken: '@guid'
-        })
-      )
-    }, 2000)
+  return http({
+    url: '/system/auth/login',
+    method: 'POST',
+    data
   })
+  if (false) {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve(
+          Mock.mock({
+            accessToken: '@guid',
+            refreshToken: '@guid'
+          })
+        )
+      }, 2000)
+    })
+  }
 }
 
 /** 退出 */
