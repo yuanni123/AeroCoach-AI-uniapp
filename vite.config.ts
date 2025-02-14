@@ -18,6 +18,8 @@ import AutoImport from 'unplugin-auto-import/vite'
 import { visualizer } from 'rollup-plugin-visualizer'
 import ViteRestart from 'vite-plugin-restart'
 import Vuejsx from '@vitejs/plugin-vue-jsx'
+import Components from 'unplugin-vue-components/vite'
+import { VantResolver } from '@vant/auto-import-resolver'
 
 // https://vitejs.dev/config/
 export default ({ command, mode }) => {
@@ -79,11 +81,15 @@ export default ({ command, mode }) => {
       Vuejsx(),
       UnoCSS(),
       AutoImport({
+        resolvers: [VantResolver()],
         imports: ['vue', 'uni-app'],
         dts: 'src/types/auto-import.d.ts',
         dirs: ['src/hooks'], // 自动导入 hooks
         eslintrc: { enabled: true },
         vueTemplate: true // default false
+      }),
+      Components({
+        resolvers: [VantResolver()]
       }),
 
       ViteRestart({

@@ -10,6 +10,21 @@
   <wd-card>
     <template #title>
       <view class="flex flex-row justify-start items-center font-bold text-md">
+        <view>formcreate vant demo</view>
+      </view>
+    </template>
+    <view>
+      <FormCreateMobile
+        v-model:api="fApi"
+        v-model="formPreview.formData"
+        :rule="formPreview.rule"
+        :option="formPreview.option"
+      />
+    </view>
+  </wd-card>
+  <wd-card>
+    <template #title>
+      <view class="flex flex-row justify-start items-center font-bold text-md">
         <view>{{ state.processInstanceInfo.name }}</view>
         <view class="ml-1">
           <wd-tag color="#0083ff" bg-color="#d0e8ff">{{
@@ -425,6 +440,62 @@
     }
     return ''
   }
+
+  // ============formcreate vant demo================
+  const fApi = ref({})
+  // 表单预览数据
+  const formPreview = ref({
+    formData: {},
+    rule: [],
+    option: {
+      submitBtn: false,
+      resetBtn: false,
+      formData: {}
+    }
+  })
+  const decodeFields = (fields: string[]) => {
+    const rule: object[] = []
+    fields.forEach((item) => {
+      rule.push(JSON.parse(item))
+    })
+    return rule
+  }
+  const setConfAndFields2 = (
+    detailPreview: object,
+    conf: string,
+    fields: string[],
+    value?: object
+  ) => {
+    if (isRef(detailPreview)) {
+      detailPreview = detailPreview.value
+    }
+    detailPreview.option = conf
+    detailPreview.rule = decodeFields(fields)
+    if (value) {
+      detailPreview.value = value
+    }
+  }
+
+  // 这里用的是数据库bpm_form中conf和field字段
+  setConfAndFields2(
+    formPreview.value,
+    {
+      form: {
+        labelPosition: 'right',
+        size: 'small',
+        labelWidth: '125px',
+        hideRequiredAsterisk: false,
+        showMessage: true,
+        inlineMessage: false
+      },
+      submitBtn: { show: true, innerText: '提交' },
+      resetBtn: { show: false, innerText: '重置' }
+    },
+    [
+      '{"type":"input","field":"Fm3i650bo7zvr","title":"输入框","info":"","$required":false,"_fc_drag_tag":"input","hidden":false,"display":true}'
+    ]
+  )
+  // ============formcreate vant demo================
 </script>
 
 <style scoped lang="scss">
